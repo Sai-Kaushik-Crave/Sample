@@ -1,0 +1,7 @@
+node_modules
+dist
+.claude
+.vercel
+.env*
+tsconfig.tsbuildinfo
+firebase-service-account.json

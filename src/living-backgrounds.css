@@ -1,0 +1,146 @@
+/* Materials are CSS layers; light, dust and ornaments move independently. */
+:root[data-theme='classic'] .backdrop {
+  background:
+    radial-gradient(ellipse at 50% -8%, #66503355, transparent 58%),
+    repeating-linear-gradient(115deg, #ffffff02 0 1px, transparent 1px 5px),
+    #0e0d0e;
+}
+:root[data-theme='classic'] .spotlight-glow {
+  top: -38vh;
+  width: 110vmin;
+  margin-left: -55vmin;
+  height: 110vh;
+  background: radial-gradient(ellipse, #e5c28a35, #c19a5e12 42%, transparent 70%);
+  transform-origin: 50% 0;
+  animation: velvet-light 18s ease-in-out infinite alternate;
+}
+:root[data-theme='classic'] .side-glow {
+  background: radial-gradient(closest-side, #aa804c16, transparent);
+}
+.deco-frame {
+  position: absolute;
+  inset: 14px max(10px, calc((100vw - 510px) / 2));
+  border-inline: 1px solid #c4a16a30;
+  color: #d7b77b;
+}
+.deco-corner { position: absolute; width: 52px; height: 52px; stroke: currentColor; stroke-width: 0.9; opacity: 0.6; }
+.deco-corner.tl { top: 0; left: 0; }
+.deco-corner.tr { top: 0; right: 0; transform: scaleX(-1); }
+.deco-corner.bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.deco-corner.br { bottom: 0; right: 0; transform: scale(-1); }
+.deco-glint {
+  position: absolute; left: -1px; top: 5%; width: 1px; height: 100px;
+  background: linear-gradient(transparent, #f9e6b2aa, transparent);
+  animation: frame-glimmer 16s ease-in-out infinite;
+}
+@keyframes velvet-light { to { transform: translateX(5%) rotate(7deg); opacity: 0.6; } }
+@keyframes frame-glimmer {
+  0%, 100% { top: 5%; opacity: 0; }
+  25%, 65% { opacity: 0.7; }
+  85% { top: 80%; opacity: 0; }
+}
+
+/* A neutral notebook: ink rules, sewn loops and a slow wash of daylight. */
+:root[data-theme='sketch'] .paper {
+  background:
+    linear-gradient(90deg, transparent 32px, #403e3625 32px 33px, transparent 33px),
+    repeating-linear-gradient(180deg, transparent 0 31px, #55534b16 31px 32px),
+    radial-gradient(ellipse at 50% 35%, #faf9f3, #e9e7df);
+}
+.notebook-spine {
+  position: absolute;
+  left: 3px; top: 12px; bottom: 0;
+  width: 21px; overflow: hidden;
+  display: flex; flex-direction: column; gap: 22px;
+}
+.notebook-spine span {
+  flex: 0 0 12px; width: 20px;
+  border: 2px solid #504e46;
+  border-right-color: #9b9890;
+  border-radius: 50%;
+  transform: rotate(-15deg) translateX(-6px);
+  box-shadow: 1px 2px 1px #29282422, inset 1px 1px #ffffffaa;
+}
+.paper-light {
+  position: absolute; inset: -20%;
+  background: linear-gradient(115deg, transparent 30%, #ffffff55 48%, transparent 66%);
+  animation: paper-daylight 24s ease-in-out infinite alternate;
+}
+:root[data-theme='sketch'] .doodle { opacity: 0.22; }
+:root[data-theme='sketch'] .grain { opacity: 0.14; }
+@keyframes paper-daylight { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+
+/* Small doodles stay in the margins; the two planes travel behind the game UI. */
+.pencil-stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.pencil-star { position: absolute; width: 35px; stroke: #514e47; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.4; }
+.pencil-star.one { left: max(7%, calc(50% - 290px)); top: 27%; rotate: -13deg; }
+.pencil-star.two { right: max(5%, calc(50% - 290px)); bottom: 20%; width: 27px; rotate: 17deg; }
+.pencil-star path { stroke-dasharray: 1; animation: pencil-star-draw 12s ease-in-out infinite; }
+.pencil-star.two path { animation-delay: -6s; }
+.pencil-star .star-shading { opacity: 0.55; }
+@keyframes pencil-star-draw {
+  0%, 100% { stroke-dashoffset: 1; opacity: 0; }
+  25%, 75% { stroke-dashoffset: 0; opacity: 1; }
+  90% { stroke-dashoffset: 0; opacity: 0; }
+}
+:root[data-theme='sketch'] .flight { filter: none; }
+:root[data-theme='sketch'] .flight-trail { opacity: 0.09; stroke-width: 1; }
+:root[data-theme='sketch'] .flight-plane { fill: #faf9f3; stroke: #514e47; stroke-width: 1.4; opacity: 0.65; }
+:root[data-theme='sketch'] .flight-loop .flight-plane { opacity: 0.45; }
+
+/* Cork granules stay still while the light, blinds, dust and loose paper move. */
+:root[data-theme='casefile'] .board {
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 15%, #110b0799 100%),
+    radial-gradient(#d2a36c40 0.7px, transparent 1.6px) 1px 2px / 5px 7px,
+    radial-gradient(#1e100b66 0.8px, transparent 1.6px) 3px 1px / 7px 5px,
+    repeating-linear-gradient(28deg, #3b241414 0 2px, transparent 2px 7px),
+    radial-gradient(ellipse at 20% 8%, #a97b48, #6e4a2b 48%, #39291c);
+}
+:root[data-theme='casefile'] .lamp {
+  background: radial-gradient(ellipse 80% 65% at 15% 0%, #ffd9a34a, transparent 75%);
+  transform-origin: 15% 0;
+  animation: desk-light 14s ease-in-out infinite alternate;
+}
+:root[data-theme='casefile'] .window-light {
+  background: repeating-linear-gradient(180deg, #08060324 0 20px, #ffe7b518 20px 38px);
+  animation-duration: 28s;
+}
+.evidence-edges { position: absolute; inset: 0; width: min(100%, 660px); margin-inline: auto; }
+.evidence-strings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.evidence-strings path { fill: none; stroke: #863b30; stroke-width: 1.3; opacity: 0.55; }
+.evidence-strings circle { fill: #9c4c35; stroke: #dfad77; stroke-width: 1; }
+.evidence-slip {
+  position: absolute; width: clamp(64px, 15vw, 100px); padding: 9px;
+  background: repeating-linear-gradient(80deg, #4d37240a 0 1px, transparent 1px 3px), #c6b897;
+  box-shadow: 3px 6px 8px #130b0755;
+  opacity: 0.55; transform-origin: 50% 4%;
+  animation: evidence-sway 17s ease-in-out infinite alternate;
+}
+.evidence-slip::before {
+  content: ''; position: absolute; top: 3px; left: calc(50% - 3px);
+  width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #e9b68b, #76482b 65%);
+  box-shadow: 1px 2px 2px #0008;
+}
+.fingerprint-slip { left: -34px; bottom: 10%; --paper-angle: 12deg; }
+.map-slip { right: -40px; bottom: 2%; --paper-angle: -11deg; animation-delay: -8s; }
+.evidence-slip svg { width: 100%; stroke: #3c342a; stroke-width: 1.2; }
+.map-slip svg { stroke-width: 2; }
+.map-slip .map-mark { stroke: #8d3027; stroke-width: 2; }
+.evidence-rule { display: block; height: 2px; margin-top: 5px; background: #5c514255; }
+.evidence-rule.short { width: 65%; }
+@keyframes desk-light { to { transform: rotate(-4deg) scale(1.04); opacity: 0.72; } }
+@keyframes evidence-sway { from { rotate: var(--paper-angle); } to { rotate: calc(var(--paper-angle) + 2deg); } }
+
+/* Keep edge details away from controls on narrow phones. */
+@media (max-width: 380px) {
+  .deco-corner { width: 36px; height: 36px; }
+  .notebook-spine { left: -5px; opacity: 0.65; }
+  .evidence-slip { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deco-glint, .paper-light { animation: none; }
+  .deco-glint { display: none; }
+  .evidence-slip { rotate: var(--paper-angle); }
+}

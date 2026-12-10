@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "food",
+      "emoji": "🍕",
+      "name": "Food & Snacks",
+      "pairs": [
+        ["Pizza", "Burger"], ["Samosa", "Kachori"], ["Idli", "Dosa"], ["Biryani", "Pulao"], ["Noodles", "Pasta"],
+        ["Sandwich", "Wrap"], ["Pancake", "Waffle"], ["Momos", "Dumplings"], ["Paratha", "Roti"], ["Naan", "Kulcha"],
+        ["Chole", "Rajma"], ["Paneer", "Tofu"], ["Omelette", "Boiled Egg"], ["French Fries", "Potato Wedges"], ["Pav Bhaji", "Vada Pav"],
+        ["Pani Puri", "Bhel Puri"], ["Dhokla", "Khandvi"], ["Upma", "Poha"], ["Khichdi", "Dal Rice"], ["Soup", "Stew"],
+        ["Salad", "Coleslaw"], ["Sushi", "Sashimi"], ["Tacos", "Burritos"], ["Hot Dog", "Sausage Roll"], ["Cupcake", "Muffin"],
+        ["Cookie", "Biscuit"], ["Donut", "Bagel"], ["Croissant", "Danish"], ["Ice Cream", "Kulfi"], ["Gulab Jamun", "Rasgulla"],
+        ["Jalebi", "Imarti"], ["Ladoo", "Barfi"], ["Halwa", "Kheer"], ["Cake", "Pastry"], ["Chocolate", "Toffee"],
+        ["Popcorn", "Chips"], ["Nachos", "Pretzels"], ["Cheese", "Butter"], ["Honey", "Jam"], ["Ketchup", "Chutney"],
+        ["Mayonnaise", "Mustard"], ["Pickle", "Papad"], ["Spring Roll", "Cutlet"], ["Fried Rice", "Manchurian"], ["Butter Chicken", "Chicken Tikka"],
+        ["Kebab", "Tandoori Chicken"], ["Fish Curry", "Prawn Curry"], ["Egg Curry", "Egg Bhurji"], ["Oats", "Cornflakes"], ["Bread", "Bun"],
+        ["Toast", "Rusk"], ["Lasagna", "Mac and Cheese"], ["Brownie", "Fudge"], ["Pudding", "Custard"], ["Cheesecake", "Tiramisu"]
+      ]
+    },
+    {
+      "id": "drinks",
+      "emoji": "🥤",
+      "name": "Drinks",
+      "pairs": [
+        ["Coffee", "Tea"], ["Lassi", "Milkshake"], ["Juice", "Smoothie"], ["Coca-Cola", "Pepsi"], ["Soda", "Lemonade"],
+        ["Nimbu Pani", "Jaljeera"], ["Coconut Water", "Sugarcane Juice"], ["Green Tea", "Black Tea"], ["Cappuccino", "Latte"], ["Espresso", "Americano"],
+        ["Hot Chocolate", "Cold Coffee"], ["Iced Tea", "Lemon Tea"], ["Mineral Water", "Sparkling Water"], ["Energy Drink", "Sports Drink"], ["Red Bull", "Monster"],
+        ["Thandai", "Badam Milk"], ["Mango Shake", "Aam Panna"], ["Masala Chai", "Ginger Tea"], ["Filter Coffee", "Instant Coffee"], ["Rooh Afza", "Rasna"],
+        ["Frooti", "Maaza"], ["Bournvita", "Horlicks"], ["Protein Shake", "Electrolyte Drink"], ["Orange Juice", "Apple Juice"], ["Watermelon Juice", "Pineapple Juice"],
+        ["Mocktail", "Cocktail"], ["Slush", "Ice Gola"], ["Bubble Tea", "Matcha Latte"], ["Kadha", "Herbal Tea"], ["Turmeric Milk", "Saffron Milk"],
+        ["Milk", "Buttermilk"], ["Sprite", "Fanta"], ["Mountain Dew", "Thums Up"], ["Soy Milk", "Almond Milk"], ["Glucose Water", "ORS"],
+        ["Rose Milk", "Strawberry Milk"]
+      ]
+    },
+    {
+      "id": "fruits_veg",
+      "emoji": "🥕",
+      "name": "Fruits, Veggies & Spices",
+      "pairs": [
+        ["Apple", "Pear"], ["Orange", "Tangerine"], ["Mango", "Papaya"], ["Banana", "Plantain"], ["Grapes", "Blueberries"],
+        ["Strawberry", "Raspberry"], ["Watermelon", "Muskmelon"], ["Lemon", "Lime"], ["Pineapple", "Jackfruit"], ["Guava", "Chikoo"],
+        ["Pomegranate", "Litchi"], ["Cherry", "Plum"], ["Peach", "Apricot"], ["Kiwi", "Dragon Fruit"], ["Dates", "Figs"],
+        ["Avocado", "Olive"], ["Custard Apple", "Jamun"], ["Raisin", "Prune"], ["Almond", "Cashew"], ["Walnut", "Pistachio"],
+        ["Peanut", "Hazelnut"], ["Potato", "Sweet Potato"], ["Tomato", "Capsicum"], ["Onion", "Garlic"], ["Carrot", "Radish"],
+        ["Cabbage", "Lettuce"], ["Cauliflower", "Broccoli"], ["Spinach", "Fenugreek"], ["Cucumber", "Zucchini"], ["Peas", "Green Beans"],
+        ["Brinjal", "Ladyfinger"], ["Pumpkin", "Bottle Gourd"], ["Bitter Gourd", "Ridge Gourd"], ["Ginger", "Turmeric"], ["Mushroom", "Baby Corn"],
+        ["Green Chilli", "Black Pepper"], ["Beetroot", "Turnip"], ["Coriander", "Mint"], ["Spring Onion", "Leek"], ["Celery", "Asparagus"],
+        ["Rice", "Wheat"], ["Cinnamon", "Clove"], ["Cardamom", "Saffron"], ["Cumin", "Mustard Seeds"], ["Salt", "Sugar"],
+        ["Raw Mango", "Tamarind"], ["Mulberry", "Blackberry"]
+      ]
+    },
+    {
+      "id": "animals",
+      "emoji": "🐾",
+      "name": "Animals & Insects",
+      "pairs": [
+        ["Lion", "Tiger"], ["Cat", "Dog"], ["Horse", "Donkey"], ["Cow", "Buffalo"], ["Sheep", "Goat"],
+        ["Elephant", "Rhino"], ["Giraffe", "Zebra"], ["Monkey", "Gorilla"], ["Wolf", "Fox"], ["Bear", "Panda"],
+        ["Rabbit", "Squirrel"], ["Mouse", "Hamster"], ["Deer", "Moose"], ["Camel", "Llama"], ["Cheetah", "Leopard"],
+        ["Hippo", "Crocodile"], ["Snake", "Lizard"], ["Frog", "Toad"], ["Turtle", "Tortoise"], ["Pig", "Wild Boar"],
+        ["Koala", "Sloth"], ["Hedgehog", "Porcupine"], ["Raccoon", "Red Panda"], ["Hyena", "Jackal"], ["Kangaroo", "Wallaby"],
+        ["Mongoose", "Weasel"], ["Chameleon", "Iguana"], ["Ant", "Termite"], ["Bee", "Wasp"], ["Butterfly", "Moth"],
+        ["Spider", "Scorpion"], ["Mosquito", "Housefly"], ["Cockroach", "Beetle"], ["Grasshopper", "Cricket"], ["Snail", "Slug"],
+        ["Earthworm", "Caterpillar"], ["Dinosaur", "Dragon"], ["Unicorn", "Pegasus"], ["Jaguar", "Panther"], ["Bull", "Ox"],
+        ["Puppy", "Kitten"], ["Pony", "Mule"], ["Yak", "Bison"], ["Otter", "Beaver"], ["Armadillo", "Anteater"],
+        ["Chimpanzee", "Orangutan"], ["Bat", "Flying Squirrel"], ["Gecko", "Salamander"], ["Firefly", "Ladybug"], ["Rat", "Mole"]
+      ]
+    },
+    {
+      "id": "birds_sea",
+      "emoji": "🐬",
+      "name": "Birds & Sea Life",
+      "pairs": [
+        ["Parrot", "Myna"], ["Crow", "Raven"], ["Eagle", "Hawk"], ["Owl", "Vulture"], ["Pigeon", "Dove"],
+        ["Sparrow", "Robin"], ["Peacock", "Turkey"], ["Hen", "Duck"], ["Swan", "Goose"], ["Penguin", "Puffin"],
+        ["Ostrich", "Emu"], ["Flamingo", "Crane"], ["Kingfisher", "Woodpecker"], ["Hummingbird", "Canary"], ["Seagull", "Pelican"],
+        ["Cuckoo", "Nightingale"], ["Falcon", "Kite"], ["Shark", "Whale"], ["Dolphin", "Seal"], ["Octopus", "Squid"],
+        ["Jellyfish", "Starfish"], ["Crab", "Lobster"], ["Shrimp", "Krill"], ["Salmon", "Tuna"], ["Goldfish", "Guppy"],
+        ["Seahorse", "Eel"], ["Oyster", "Clam"], ["Walrus", "Sea Lion"], ["Coral", "Seaweed"], ["Stingray", "Swordfish"],
+        ["Piranha", "Barracuda"], ["Clownfish", "Angelfish"], ["Pufferfish", "Catfish"], ["Sardine", "Mackerel"], ["Pomfret", "Surmai"],
+        ["Orca", "Narwhal"], ["Sea Urchin", "Sea Cucumber"], ["Bulbul", "Finch"], ["Stork", "Heron"], ["Macaw", "Cockatoo"],
+        ["Quail", "Partridge"], ["Toucan", "Hornbill"], ["Lovebird", "Budgie"], ["Mussel", "Scallop"]
+      ]
+    },
+    {
+      "id": "household",
+      "emoji": "🛋️",
+      "name": "Around the House",
+      "pairs": [
+        ["Sofa", "Bed"], ["Pillow", "Cushion"], ["Blanket", "Bedsheet"], ["Mirror", "Window"], ["Door", "Gate"],
+        ["Fan", "Cooler"], ["Air Conditioner", "Heater"], ["Washing Machine", "Dryer"], ["Curtain", "Blinds"], ["Carpet", "Doormat"],
+        ["Table", "Desk"], ["Wardrobe", "Drawer"], ["Bucket", "Mug"], ["Broom", "Mop"], ["Toothbrush", "Comb"],
+        ["Toothpaste", "Mouthwash"], ["Soap", "Shampoo"], ["Towel", "Napkin"], ["Shower", "Bathtub"], ["Tap", "Pipe"],
+        ["Bulb", "Tube Light"], ["Candle", "Lamp"], ["Clock", "Watch"], ["Key", "Lock"], ["Dustbin", "Box"],
+        ["Hanger", "Hook"], ["Ladder", "Stool"], ["Umbrella", "Raincoat"], ["Matchbox", "Lighter"], ["Remote", "Switch"],
+        ["Calendar", "Diary"], ["Photo Frame", "Painting"], ["Vase", "Flower Pot"], ["Doorbell", "Alarm"], ["Iron", "Steamer"],
+        ["Shelf", "Rack"], ["Bean Bag", "Recliner"], ["Mosquito Net", "Mosquito Coil"], ["Detergent", "Bleach"], ["Sponge", "Scrubber"],
+        ["Tissue", "Wet Wipes"], ["Perfume", "Deodorant"], ["Room Freshener", "Incense Stick"], ["Inverter", "Generator"], ["Safe", "Locker"],
+        ["Bookshelf", "Cupboard"], ["Nail Cutter", "Scissors"], ["Razor", "Trimmer"], ["Hair Dryer", "Straightener"], ["Vacuum Cleaner", "Air Purifier"]
+      ]
+    },
+    {
+      "id": "kitchen",
+      "emoji": "🍳",
+      "name": "Kitchen",
+      "pairs": [
+        ["Spoon", "Fork"], ["Knife", "Peeler"], ["Plate", "Bowl"], ["Cup", "Glass"], ["Frying Pan", "Wok"],
+        ["Pressure Cooker", "Rice Cooker"], ["Microwave", "Oven"], ["Refrigerator", "Freezer"], ["Mixer", "Blender"], ["Toaster", "Sandwich Maker"],
+        ["Kettle", "Teapot"], ["Gas Stove", "Induction"], ["Rolling Pin", "Spatula"], ["Ladle", "Tongs"], ["Grater", "Slicer"],
+        ["Strainer", "Funnel"], ["Tawa", "Kadai"], ["Lunch Box", "Water Bottle"], ["Jar", "Container"], ["Apron", "Oven Mitts"],
+        ["Chopping Board", "Tray"], ["Chopsticks", "Toothpick"], ["Dishwasher", "Sink"], ["Salt Shaker", "Pepper Mill"], ["Mortar and Pestle", "Grinder"],
+        ["Whisk", "Egg Beater"], ["Steel Plate", "Paper Plate"], ["Straw", "Stirrer"], ["Aluminium Foil", "Cling Film"], ["Baking Tray", "Cake Tin"],
+        ["Coffee Machine", "Juicer"], ["Air Fryer", "Deep Fryer"], ["Measuring Cup", "Measuring Spoon"], ["Can Opener", "Bottle Opener"], ["Fridge Magnet", "Sticker"],
+        ["Tiffin Carrier", "Picnic Basket"], ["Saucer", "Coaster"], ["Tablecloth", "Placemat"], ["Oil", "Ghee"], ["Flour", "Semolina"],
+        ["Vinegar", "Soy Sauce"], ["Ice Tray", "Ice Cream Scoop"], ["Idli Stand", "Steamer Basket"], ["Chimney", "Exhaust Fan"], ["Grill", "Barbecue"],
+        ["Dough", "Batter"], ["Yeast", "Baking Soda"], ["Jaggery", "Brown Sugar"]
+      ]
+    },
+    {
+      "id": "clothing",
+      "emoji": "👕",
+      "name": "Clothes & Accessories",
+      "pairs": [
+        ["Shirt", "T-Shirt"], ["Jeans", "Trousers"], ["Shorts", "Track Pants"], ["Jacket", "Hoodie"], ["Sweater", "Cardigan"],
+        ["Saree", "Lehenga"], ["Kurta", "Sherwani"], ["Scarf", "Muffler"], ["Cap", "Hat"], ["Shoes", "Sandals"],
+        ["Slippers", "Flip Flops"], ["Boots", "Sneakers"], ["Socks", "Gloves"], ["Belt", "Tie"], ["Ring", "Bracelet"],
+        ["Necklace", "Chain"], ["Earrings", "Nose Ring"], ["Sunglasses", "Spectacles"], ["Handbag", "Backpack"], ["Wallet", "Purse"],
+        ["Suit", "Blazer"], ["Skirt", "Gown"], ["Pajamas", "Tracksuit"], ["Coat", "Shawl"], ["Bangles", "Anklet"],
+        ["Tiara", "Crown"], ["Hairband", "Hair Clip"], ["Mehendi", "Tattoo"], ["Lipstick", "Nail Polish"], ["Kajal", "Mascara"],
+        ["Bow Tie", "Cufflinks"], ["Uniform", "Costume"], ["Swimsuit", "Wetsuit"], ["Helmet", "Hard Hat"], ["Dhoti", "Lungi"],
+        ["Salwar Kameez", "Kurti"], ["Vest", "Tank Top"], ["Crop Top", "Tube Top"], ["Mask", "Veil"], ["Pendant", "Brooch"],
+        ["Heels", "Wedges"], ["Loafers", "Formal Shoes"], ["Cargo Pants", "Joggers"], ["Denim Jacket", "Leather Jacket"], ["Waistcoat", "Nehru Jacket"],
+        ["Wig", "Hair Extension"], ["Button", "Zip"]
+      ]
+    },
+    {
+      "id": "people_jobs",
+      "emoji": "🧑‍🍳",
+      "name": "People & Jobs",
+      "pairs": [
+        ["Doctor", "Nurse"], ["Teacher", "Professor"], ["Police", "Soldier"], ["Pilot", "Air Hostess"], ["Chef", "Waiter"],
+        ["Farmer", "Gardener"], ["Lawyer", "Judge"], ["Engineer", "Architect"], ["Singer", "Dancer"], ["Actor", "Director"],
+        ["Painter", "Sculptor"], ["Writer", "Poet"], ["Barber", "Tailor"], ["Plumber", "Electrician"], ["Carpenter", "Mason"],
+        ["Driver", "Conductor"], ["Dentist", "Surgeon"], ["Pharmacist", "Lab Technician"], ["Photographer", "Videographer"], ["Journalist", "News Anchor"],
+        ["Banker", "Accountant"], ["Shopkeeper", "Salesman"], ["Postman", "Courier Boy"], ["Firefighter", "Lifeguard"], ["Astronaut", "Scientist"],
+        ["Magician", "Clown"], ["Security Guard", "Bouncer"], ["Priest", "Monk"], ["King", "Prince"], ["Queen", "Princess"],
+        ["Detective", "Spy"], ["Thief", "Pickpocket"], ["Pirate", "Sailor"], ["YouTuber", "Influencer"], ["Software Developer", "Hacker"],
+        ["Model", "Fashion Designer"], ["Coach", "Referee"], ["Student", "Intern"], ["Boss", "Manager"], ["Cashier", "Receptionist"],
+        ["Mechanic", "Welder"], ["Fisherman", "Hunter"], ["Vet", "Zookeeper"], ["Librarian", "Clerk"], ["Mayor", "Minister"],
+        ["Babysitter", "Maid"], ["DJ", "Rapper"], ["Comedian", "Mimicry Artist"], ["Psychologist", "Counsellor"], ["Tourist", "Traveller"],
+        ["Neighbour", "Landlord"], ["Grandfather", "Uncle"], ["Bride", "Groom"], ["Best Friend", "Classmate"], ["Baby", "Toddler"]
+      ]
+    },
+    {
+      "id": "places",
+      "emoji": "🏛️",
+      "name": "Places & Buildings",
+      "pairs": [
+        ["Hospital", "Clinic"], ["School", "College"], ["Temple", "Church"], ["Mosque", "Gurudwara"], ["Mall", "Market"],
+        ["Cinema", "Theatre"], ["Restaurant", "Cafe"], ["Hotel", "Hostel"], ["Airport", "Railway Station"], ["Bus Stop", "Metro Station"],
+        ["Park", "Garden"], ["Zoo", "Aquarium"], ["Museum", "Art Gallery"], ["Library", "Bookstore"], ["Bank", "ATM"],
+        ["Post Office", "Police Station"], ["Gym", "Yoga Studio"], ["Stadium", "Playground"], ["Beach", "Lake"], ["Mountain", "Hill"],
+        ["Forest", "Jungle"], ["Desert", "Canyon"], ["Village", "Town"], ["Palace", "Castle"], ["Fort", "Monument"],
+        ["Office", "Factory"], ["Farm", "Orchard"], ["Prison", "Court"], ["Salon", "Spa"], ["Bakery", "Sweet Shop"],
+        ["Petrol Pump", "Car Wash"], ["Medical Store", "Grocery Store"], ["Amusement Park", "Water Park"], ["Circus", "Carnival"], ["Swimming Pool", "Hot Spring"],
+        ["Bridge", "Tunnel"], ["Highway", "Flyover"], ["Garage", "Parking Lot"], ["Kitchen", "Dining Room"], ["Bedroom", "Living Room"],
+        ["Balcony", "Terrace"], ["Basement", "Attic"], ["Lighthouse", "Watchtower"], ["Parliament", "Town Hall"], ["Space Station", "Observatory"],
+        ["Club", "Pub"], ["Arcade", "Bowling Alley"], ["Planetarium", "Science Centre"], ["Tent", "Hut"], ["Igloo", "Treehouse"],
+        ["Classroom", "Staff Room"], ["Waterfall", "River"]
+      ]
+    },
+    {
+      "id": "transport",
+      "emoji": "🚗",
+      "name": "Transport & Travel",
+      "pairs": [
+        ["Car", "Jeep"], ["Bus", "Truck"], ["Train", "Metro"], ["Bicycle", "Motorcycle"], ["Scooter", "Moped"],
+        ["Auto Rickshaw", "Taxi"], ["Airplane", "Helicopter"], ["Ship", "Boat"], ["Canoe", "Kayak"], ["Rocket", "Satellite"],
+        ["Ambulance", "Fire Truck"], ["Tractor", "Bulldozer"], ["Tram", "Monorail"], ["Hot Air Balloon", "Parachute"], ["Skateboard", "Roller Skates"],
+        ["Horse Cart", "Bullock Cart"], ["Cruise Ship", "Ferry"], ["Limousine", "Sports Car"], ["Van", "SUV"], ["Crane", "Forklift"],
+        ["Drone", "Remote Control Car"], ["Elevator", "Escalator"], ["Snowmobile", "Sled"], ["Raft", "Lifeboat"], ["School Bus", "Double Decker"],
+        ["Cycle Rickshaw", "E-Rickshaw"], ["Toy Train", "Roller Coaster"], ["Segway", "Hoverboard"], ["Wheelchair", "Stretcher"], ["Shopping Cart", "Wheelbarrow"],
+        ["Bullet Train", "Express Train"], ["Container Truck", "Tanker"], ["Gondola", "Houseboat"], ["Jet Ski", "Speedboat"], ["Ola", "Uber"],
+        ["Steering Wheel", "Handlebar"], ["Traffic Light", "Zebra Crossing"], ["Petrol", "Diesel"], ["Seatbelt", "Airbag"], ["Brake", "Accelerator"],
+        ["Horn", "Siren"], ["Driving License", "Passport"], ["Ticket", "Boarding Pass"], ["Suitcase", "Duffel Bag"]
+      ]
+    },
+    {
+      "id": "sports_games",
+      "emoji": "⚽",
+      "name": "Sports & Games",
+      "pairs": [
+        ["Cricket", "Baseball"], ["Football", "Rugby"], ["Basketball", "Volleyball"], ["Tennis", "Badminton"], ["Table Tennis", "Squash"],
+        ["Hockey", "Polo"], ["Chess", "Checkers"], ["Carrom", "Pool"], ["Ludo", "Snakes and Ladders"], ["Kabaddi", "Kho Kho"],
+        ["Boxing", "Wrestling"], ["Karate", "Judo"], ["Swimming", "Diving"], ["Marathon", "Sprint"], ["Cycling", "Horse Riding"],
+        ["Archery", "Shooting"], ["Skiing", "Snowboarding"], ["Surfing", "Sailing"], ["Gymnastics", "Yoga"], ["Darts", "Bowling"],
+        ["Hide and Seek", "Treasure Hunt"], ["Musical Chairs", "Passing the Parcel"], ["Antakshari", "Dumb Charades"], ["Truth or Dare", "Never Have I Ever"], ["Monopoly", "Scrabble"],
+        ["Uno", "Rummy"], ["Poker", "Blackjack"], ["PUBG", "Free Fire"], ["Minecraft", "Roblox"], ["Call of Duty", "Counter-Strike"],
+        ["Temple Run", "Subway Surfers"], ["Mario", "Sonic"], ["Pac-Man", "Tetris"], ["Jigsaw Puzzle", "Rubik's Cube"], ["Sudoku", "Crossword"],
+        ["Marbles", "Gilli Danda"], ["Hopscotch", "Skipping Rope"], ["Tug of War", "Arm Wrestling"], ["Olympics", "World Cup"], ["Medal", "Trophy"],
+        ["Bat", "Racket"], ["Penalty", "Free Kick"], ["Sixer", "Boundary"], ["Mountain Climbing", "Trekking"], ["Bungee Jumping", "Skydiving"],
+        ["Kung Fu", "Taekwondo"], ["Formula 1", "MotoGP"], ["Jenga", "Dominoes"], ["Kite Flying", "Paper Plane"], ["Video Game", "Board Game"]
+      ]
+    },
+    {
+      "id": "tech",
+      "emoji": "📱",
+      "name": "Tech & Internet",
+      "pairs": [
+        ["Phone", "Tablet"], ["Laptop", "Desktop"], ["Keyboard", "Mouse"], ["Headphones", "Earphones"], ["Speaker", "Microphone"],
+        ["TV", "Projector"], ["Camera", "Binoculars"], ["Smartwatch", "Fitness Band"], ["Charger", "Power Bank"], ["USB Drive", "Memory Card"],
+        ["Printer", "Scanner"], ["Router", "Modem"], ["WhatsApp", "Telegram"], ["Instagram", "Snapchat"], ["YouTube", "Netflix"],
+        ["Facebook", "Twitter"], ["Google Maps", "GPS"], ["Android", "iOS"], ["Windows", "Mac"], ["Email", "SMS"],
+        ["Selfie", "Video Call"], ["Alexa", "Siri"], ["Robot", "Cyborg"], ["Bluetooth", "WiFi"], ["Battery", "Solar Panel"],
+        ["Calculator", "Abacus"], ["VR Headset", "3D Glasses"], ["PlayStation", "Xbox"], ["Radio", "Walkie Talkie"], ["Landline", "Pager"],
+        ["Hard Disk", "Cloud Storage"], ["Password", "PIN"], ["Virus", "Bug"], ["App", "Website"], ["Emoji", "Sticker"],
+        ["Meme", "GIF"], ["Like", "Comment"], ["Zoom", "Google Meet"], ["Amazon", "Flipkart"], ["UPI", "Credit Card"],
+        ["Swiggy", "Zomato"], ["Prime Video", "Hotstar"], ["Reels", "Stories"], ["CCTV", "Security Alarm"], ["Torch", "Lantern"],
+        ["Screenshot", "Screen Recording"], ["Gmail", "Outlook"], ["Selfie Stick", "Tripod"], ["Google Drive", "Dropbox"], ["QR Code", "Barcode"]
+      ]
+    },
+    {
+      "id": "body_health",
+      "emoji": "💪",
+      "name": "Body & Health",
+      "pairs": [
+        ["Eyes", "Ears"], ["Hand", "Foot"], ["Finger", "Toe"], ["Nose", "Mouth"], ["Teeth", "Tongue"],
+        ["Hair", "Beard"], ["Moustache", "Eyebrow"], ["Heart", "Lungs"], ["Brain", "Mind"], ["Bone", "Muscle"],
+        ["Knee", "Elbow"], ["Shoulder", "Neck"], ["Stomach", "Chest"], ["Lips", "Cheeks"], ["Fever", "Cold"],
+        ["Cough", "Sneeze"], ["Headache", "Stomach Ache"], ["Medicine", "Injection"], ["Pill", "Syrup"], ["Bandage", "Plaster"],
+        ["X-Ray", "MRI"], ["Blood", "Sweat"], ["Hiccup", "Yawn"], ["Sleep", "Nap"], ["Dream", "Nightmare"],
+        ["Pimple", "Freckle"], ["Wrist", "Ankle"], ["Thumb", "Palm"], ["Wrinkle", "Scar"], ["Kidney", "Liver"],
+        ["Vaccine", "Vitamin"], ["Allergy", "Infection"], ["Crutches", "Walking Stick"], ["Stethoscope", "Thermometer"], ["Diet", "Fasting"],
+        ["Exercise", "Stretching"], ["Push-ups", "Sit-ups"], ["Height", "Weight"], ["Heartbeat", "Pulse"], ["Toothache", "Earache"],
+        ["Bruise", "Scratch"], ["Braces", "Dentures"], ["Sanitizer", "Hand Wash"], ["Back", "Waist"], ["Forehead", "Chin"],
+        ["Snoring", "Sleepwalking"], ["Hunger", "Thirst"]
+      ]
+    },
+    {
+      "id": "school_office",
+      "emoji": "📚",
+      "name": "School & Office",
+      "pairs": [
+        ["Pen", "Pencil"], ["Eraser", "Sharpener"], ["Notebook", "Textbook"], ["Scale", "Protractor"], ["Compass", "Divider"],
+        ["Glue", "Tape"], ["Stapler", "Paper Clip"], ["Whiteboard", "Blackboard"], ["Chalk", "Marker"], ["Crayons", "Sketch Pens"],
+        ["Exam", "Quiz"], ["Homework", "Assignment"], ["Principal", "Dean"], ["Pencil Box", "Geometry Box"], ["Maths", "Physics"],
+        ["Chemistry", "Biology"], ["History", "Geography"], ["English", "Hindi"], ["Recess", "Free Period"], ["Report Card", "Certificate"],
+        ["Holiday", "Weekend"], ["Annual Day", "Sports Day"], ["Field Trip", "Picnic"], ["Class Monitor", "Head Boy"], ["Meeting", "Presentation"],
+        ["Resume", "Cover Letter"], ["Salary", "Bonus"], ["Promotion", "Increment"], ["Interview", "Group Discussion"], ["Deadline", "Overtime"],
+        ["Folder", "File"], ["Envelope", "Parcel"], ["Stamp", "Seal"], ["Sticky Notes", "Bookmark"], ["Fountain Pen", "Ball Pen"],
+        ["Degree", "Diploma"], ["Graduation", "Farewell"], ["Tuition", "Coaching"], ["Board Exam", "Entrance Exam"], ["Lab", "Workshop"],
+        ["Microscope", "Telescope"], ["Globe", "Map"], ["Dictionary", "Encyclopedia"], ["Novel", "Comic"], ["Magazine", "Newspaper"],
+        ["Essay", "Story"], ["Debate", "Elocution"], ["Office Party", "Team Lunch"], ["Work From Home", "Online Class"]
+      ]
+    },
+    {
+      "id": "nature_space",
+      "emoji": "🌍",
+      "name": "Nature, Weather & Space",
+      "pairs": [
+        ["Sun", "Moon"], ["Star", "Planet"], ["Rain", "Snow"], ["Thunder", "Lightning"], ["Cloud", "Fog"],
+        ["Wind", "Storm"], ["Rainbow", "Aurora"], ["Earthquake", "Volcano"], ["Flood", "Tsunami"], ["Tornado", "Cyclone"],
+        ["Ocean", "Sea"], ["Pond", "Well"], ["Sand", "Mud"], ["Stone", "Pebble"], ["Tree", "Plant"],
+        ["Flower", "Leaf"], ["Rose", "Tulip"], ["Lotus", "Lily"], ["Sunflower", "Marigold"], ["Jasmine", "Lavender"],
+        ["Grass", "Moss"], ["Cactus", "Aloe Vera"], ["Bamboo", "Palm Tree"], ["Banyan", "Peepal"], ["Sunrise", "Sunset"],
+        ["Summer", "Winter"], ["Spring", "Autumn"], ["Hailstorm", "Sandstorm"], ["Fire", "Smoke"], ["Iceberg", "Glacier"],
+        ["Comet", "Meteor"], ["Galaxy", "Universe"], ["Black Hole", "Wormhole"], ["Mars", "Jupiter"], ["Earth", "Venus"],
+        ["Saturn", "Uranus"], ["Solar Eclipse", "Lunar Eclipse"], ["Gold", "Silver"], ["Diamond", "Pearl"], ["Copper", "Bronze"],
+        ["Coal", "Charcoal"], ["Shadow", "Reflection"], ["Day", "Night"], ["Dawn", "Dusk"], ["Seed", "Sapling"],
+        ["Dew", "Frost"], ["Valley", "Cliff"], ["Cave", "Mine"], ["Oxygen", "Carbon Dioxide"], ["Gravity", "Magnet"]
+      ]
+    },
+    {
+      "id": "entertainment",
+      "emoji": "🎬",
+      "name": "Movies, Music & Fantasy",
+      "pairs": [
+        ["Guitar", "Violin"], ["Piano", "Harmonium"], ["Drums", "Tabla"], ["Flute", "Trumpet"], ["Sitar", "Veena"],
+        ["Concert", "Musical"], ["Movie", "Web Series"], ["Cartoon", "Anime"], ["Horror", "Thriller"], ["Comedy", "Drama"],
+        ["Bollywood", "Hollywood"], ["Oscar", "Filmfare"], ["Hero", "Villain"], ["Superman", "Batman"], ["Spider-Man", "Iron Man"],
+        ["Harry Potter", "Lord of the Rings"], ["Mickey Mouse", "Donald Duck"], ["Doraemon", "Shinchan"], ["Chhota Bheem", "Motu Patlu"], ["Pokemon", "Digimon"],
+        ["Naruto", "Dragon Ball"], ["Disney", "Pixar"], ["Cinderella", "Snow White"], ["Minions", "Smurfs"], ["Avengers", "Justice League"],
+        ["Star Wars", "Star Trek"], ["Trailer", "Teaser"], ["Sequel", "Remake"], ["Stand-up Comedy", "Magic Show"], ["Puppet Show", "Shadow Play"],
+        ["Reality Show", "Talk Show"], ["Bigg Boss", "Roadies"], ["Song", "Lullaby"], ["Rock Music", "Pop Music"], ["Bhangra", "Garba"],
+        ["Ballet", "Kathak"], ["Breakdance", "Moonwalk"], ["Album", "Playlist"], ["Podcast", "Audiobook"], ["Red Carpet", "Award Show"],
+        ["Stage", "Screen"], ["Mermaid", "Fairy"], ["Ghost", "Zombie"], ["Vampire", "Werewolf"], ["Witch", "Wizard"],
+        ["Aladdin", "Sinbad"], ["Sherlock Holmes", "James Bond"], ["Mowgli", "Tarzan"], ["Joker", "Thanos"], ["Hulk", "Thor"]
+      ]
+    },
+    {
+      "id": "festivals",
+      "emoji": "🎉",
+      "name": "Festivals & Celebrations",
+      "pairs": [
+        ["Diwali", "Holi"], ["Christmas", "New Year"], ["Raksha Bandhan", "Bhai Dooj"], ["Navratri", "Durga Puja"], ["Ganesh Chaturthi", "Janmashtami"],
+        ["Lohri", "Makar Sankranti"], ["Pongal", "Onam"], ["Baisakhi", "Gudi Padwa"], ["Easter", "Thanksgiving"], ["Birthday", "Anniversary"],
+        ["Wedding", "Engagement"], ["Baby Shower", "Naming Ceremony"], ["Valentine's Day", "Friendship Day"], ["Mother's Day", "Father's Day"], ["Independence Day", "Republic Day"],
+        ["Teacher's Day", "Children's Day"], ["Rangoli", "Diya"], ["Gift", "Surprise"], ["Balloon", "Confetti"], ["Party Popper", "Sparkler"],
+        ["Santa Claus", "Tooth Fairy"], ["Christmas Tree", "Snowman"], ["Sangeet", "Haldi"], ["Baraat", "Reception"], ["Honeymoon", "Vacation"],
+        ["Pooja", "Aarti"], ["Gulal", "Water Balloon"], ["Kite Festival", "Lantern Festival"], ["Karva Chauth", "Teej"], ["Dussehra", "Ram Navami"],
+        ["Sleepover", "House Party"], ["Bachelor Party", "Farewell Party"], ["Mela", "Exhibition"], ["Fancy Dress", "Talent Show"], ["Return Gift", "Goodie Bag"],
+        ["DJ Night", "Disco"], ["Lucky Draw", "Lottery"], ["Cake Cutting", "Candle Blowing"], ["New Year's Eve", "Countdown"]
+      ]
+    },
+    {
+      "id": "activities",
+      "emoji": "🎨",
+      "name": "Hobbies & Actions",
+      "pairs": [
+        ["Reading", "Writing"], ["Singing", "Dancing"], ["Painting", "Drawing"], ["Cooking", "Baking"], ["Walking", "Jogging"],
+        ["Shopping", "Window Shopping"], ["Gardening", "Farming"], ["Fishing", "Camping"], ["Knitting", "Sewing"], ["Photography", "Vlogging"],
+        ["Blogging", "Journaling"], ["Gaming", "Streaming"], ["Travelling", "Backpacking"], ["Meditation", "Prayer"], ["Gossiping", "Chatting"],
+        ["Laughing", "Smiling"], ["Crying", "Screaming"], ["Whistling", "Clapping"], ["Texting", "Calling"], ["Studying", "Cramming"],
+        ["Cleaning", "Dusting"], ["Ironing", "Folding"], ["Driving", "Riding"], ["Climbing", "Jumping"], ["Hugging", "Handshake"],
+        ["Waving", "Saluting"], ["Winking", "Blinking"], ["Daydreaming", "Overthinking"], ["Binge-watching", "Scrolling"], ["Origami", "Calligraphy"],
+        ["Pottery", "Candle Making"], ["Bird Watching", "Stargazing"], ["Collecting Stamps", "Collecting Coins"], ["Doodling", "Scribbling"], ["Weightlifting", "Bodybuilding"],
+        ["Juggling", "Magic Tricks"], ["Beatboxing", "Rapping"], ["Lying", "Bluffing"], ["Whispering", "Shouting"], ["Teasing", "Pranking"],
+        ["Arguing", "Fighting"], ["Proposing", "Dating"], ["Volunteering", "Donating"], ["Makeup", "Hairstyling"], ["Babysitting", "Pet Sitting"],
+        ["Packing", "Unpacking"]
+      ]
+    },
+    {
+      "id": "world",
+      "emoji": "🗺️",
+      "name": "Countries, Cities & Landmarks",
+      "pairs": [
+        ["India", "Sri Lanka"], ["USA", "Canada"], ["England", "Australia"], ["France", "Italy"], ["Japan", "Korea"],
+        ["Germany", "Switzerland"], ["Brazil", "Argentina"], ["Egypt", "Greece"], ["Dubai", "Singapore"], ["Mumbai", "Delhi"],
+        ["Bangalore", "Hyderabad"], ["Chennai", "Kolkata"], ["Goa", "Kerala"], ["Manali", "Shimla"], ["Kashmir", "Ladakh"],
+        ["Rajasthan", "Gujarat"], ["Paris", "London"], ["New York", "Los Angeles"], ["Tokyo", "Beijing"], ["Taj Mahal", "Red Fort"],
+        ["Eiffel Tower", "Leaning Tower of Pisa"], ["Statue of Liberty", "Christ the Redeemer"], ["Great Wall of China", "Pyramids"], ["Mount Everest", "Kilimanjaro"], ["Himalayas", "Alps"],
+        ["Ganga", "Yamuna"], ["Nile", "Amazon River"], ["Sahara", "Thar"], ["Maldives", "Bali"], ["Thailand", "Malaysia"],
+        ["Gateway of India", "India Gate"], ["Qutub Minar", "Charminar"], ["Hawa Mahal", "Mysore Palace"], ["Las Vegas", "Macau"], ["Antarctica", "Arctic"],
+        ["Asia", "Europe"], ["Pacific Ocean", "Atlantic Ocean"], ["Disneyland", "Universal Studios"], ["Venice", "Amsterdam"], ["Spain", "Portugal"],
+        ["Mexico", "Cuba"], ["Ooty", "Munnar"], ["Varanasi", "Rishikesh"], ["Amritsar", "Chandigarh"], ["Agra", "Jaipur"],
+        ["Pune", "Ahmedabad"], ["Andaman", "Lakshadweep"], ["Darjeeling", "Gangtok"], ["Lucknow", "Bhopal"], ["Sydney", "Melbourne"],
+        ["Rome", "Athens"], ["Hong Kong", "Shanghai"]
+      ]
+    },
+    {
+      "id": "brands",
+      "emoji": "🏷️",
+      "name": "Brands",
+      "pairs": [
+        ["Amul", "Mother Dairy"], ["Maggi", "Yippee"], ["Parle-G", "Marie Gold"], ["Dairy Milk", "KitKat"], ["Lay's", "Kurkure"],
+        ["Nike", "Adidas"], ["Puma", "Reebok"], ["Apple", "Samsung"], ["McDonald's", "Burger King"], ["Domino's", "Pizza Hut"],
+        ["Starbucks", "Cafe Coffee Day"], ["Tata", "Reliance"], ["Colgate", "Pepsodent"], ["Dettol", "Savlon"], ["Lifebuoy", "Lux"],
+        ["Head & Shoulders", "Clinic Plus"], ["Surf Excel", "Tide"], ["Haldiram's", "Bikanervala"], ["Britannia", "Sunfeast"], ["Oreo", "Bourbon"],
+        ["5 Star", "Munch"], ["Gems", "M&M's"], ["Ferrero Rocher", "Toblerone"], ["Bingo", "Uncle Chipps"], ["Mercedes", "BMW"],
+        ["Audi", "Volvo"], ["Maruti", "Hyundai"], ["Royal Enfield", "Harley-Davidson"], ["Gucci", "Prada"], ["Zara", "H&M"],
+        ["Titan", "Fastrack"], ["boAt", "JBL"], ["Sony", "LG"], ["Lenovo", "Dell"], ["HP", "Acer"],
+        ["Ferrari", "Lamborghini"], ["KFC", "Subway"], ["Kinder Joy", "Choco Pie"], ["Google", "Microsoft"], ["Rolex", "Omega"],
+        ["Bata", "Woodland"], ["Nescafe", "Bru"], ["Fevicol", "Fevikwik"], ["Vicks", "Zandu Balm"], ["Big Bazaar", "D-Mart"],
+        ["Myntra", "Ajio"], ["Blinkit", "Zepto"], ["Jio", "Airtel"], ["Mumbai Indians", "Chennai Super Kings"]
+      ]
+    }
+  ]
+}

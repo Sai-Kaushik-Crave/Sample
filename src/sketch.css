@@ -1,0 +1,931 @@
+/* ==========================================================================
+   Sketch theme: black ink on sketchbook paper, alive like a pencil animation.
+   Lines "boil" (flick between three hand-drawn wobbles, see Backdrop's filters),
+   the crest and margin doodles draw themselves, words are handwritten onto
+   index cards, and screens turn like pages. Strictly black and white: roles
+   are told apart by pattern, not colour (Civilian outlined, Undercover inked
+   or hatched, Mr. White dashed). Applies only while <html data-theme="sketch">.
+   ========================================================================== */
+
+/* Handwriting for names, words and titles; neat hand-printing for everything else.
+   Both are scaled to sit where Classic's sizes were tuned. Fetched only once used. */
+@font-face {
+  font-family: 'Sketch Hand';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  size-adjust: 115%;
+  src: url('@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Sketch Print';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  size-adjust: 110%;
+  src: url('@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2') format('woff2');
+}
+
+:root[data-theme='sketch'] {
+  --ink: #1b1a17;
+  --ink-rgb: 27, 26, 23;
+  --paper: #f3efe4;
+  --bg: #f3efe4;
+  --bg-rgb: 243, 239, 228;
+  --bg-top: #f3efe4;
+  --bg-raised: #ebe6d8;
+  --bg-raised-rgb: 235, 230, 216;
+  --surface: rgba(27, 26, 23, 0.03);
+  --surface-2: rgba(27, 26, 23, 0.06);
+  --line-rgb: 27, 26, 23;
+  --text: #1b1a17;
+  --text-rgb: 27, 26, 23;
+  --muted: #5d5950;
+  --faint: #8c877b;
+  --accent-1: #1b1a17;
+  --accent-2: #1b1a17;
+  --accent-3: #4a4740;
+  --accent-rgb: 27, 26, 23;
+  --accent-light-rgb: 27, 26, 23;
+  --accent-gradient: #1b1a17;
+  --on-accent: #f7f4ec;
+  --title-gradient: none;
+  --title-light: #1b1a17;
+  --nebula-rgb: 27, 26, 23;
+  --civilian: #1b1a17;
+  --undercover: #1b1a17;
+  --undercover-rgb: 27, 26, 23;
+  --mrwhite: #1b1a17;
+  --danger: #1b1a17;
+  --danger-rgb: 27, 26, 23;
+  --danger-gradient: #1b1a17;
+  --success: #1b1a17;
+  --monogram-bg: #f7f4ec;
+  --serif: 'Sketch Hand', 'Caveat', cursive;
+  --sans: 'Sketch Print', 'Patrick Hand', system-ui, sans-serif;
+  /* Hand-drawn box corners: no two sides curve the same way. */
+  --wobble: 255px 14px 225px 14px / 14px 225px 14px 255px;
+  --wobble-2: 14px 225px 14px 255px / 255px 14px 225px 14px;
+  /* Pencil shading. */
+  --hatch: repeating-linear-gradient(-45deg, rgba(27, 26, 23, 0.26) 0 1.4px, transparent 1.4px 6px);
+  --hatch-light: repeating-linear-gradient(-45deg, rgba(27, 26, 23, 0.14) 0 1.2px, transparent 1.2px 7px);
+  --crosshatch: repeating-linear-gradient(45deg, rgba(27, 26, 23, 0.16) 0 1.2px, transparent 1.2px 6px),
+    repeating-linear-gradient(-45deg, rgba(27, 26, 23, 0.16) 0 1.2px, transparent 1.2px 6px);
+  color-scheme: light;
+  /* The hand fonts have no italic or extra weights: never fake them. */
+  font-synthesis: none;
+}
+
+/* Ink doesn't glow: drop Classic's soft shadows and glows everywhere (a few get hand-drawn ones back). */
+:root[data-theme='sketch'] * {
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   The living line
+   ========================================================================== */
+
+/* Flicks between three wobbled versions of the same drawing, a few times a second. */
+@keyframes boil {
+  0% {
+    filter: url(#boil-1);
+  }
+  33% {
+    filter: url(#boil-2);
+  }
+  66% {
+    filter: url(#boil-3);
+  }
+}
+
+/* A stroke drawing itself (on shapes with pathLength = 1). */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Whole drawings that boil: crest, icons, avatars and the big hand-lettered titles. */
+:root[data-theme='sketch'] :is(.emblem, .icon, .monogram, .hero-title, .screen-title, .verdict-title, .question-mark, .doodle) {
+  filter: url(#boil-1);
+  animation: boil 0.45s steps(1) infinite;
+}
+
+/* Hand-drawn frames: the box's own border is hidden and redrawn in ink on a boiling layer,
+   so the outline shimmers while the text inside stays still. */
+:root[data-theme='sketch']
+  :is(.panel, .stage, .vote-card, .tally-row, .role-tile, .word-tile, .category-option, .toast, .modal-card, .mvp-card, .notice, .add-button, .group-chip, .session-chip, .top-button) {
+  position: relative;
+}
+
+:root[data-theme='sketch']
+  :is(.panel, .stage, .vote-card, .tally-row, .role-tile, .word-tile, .category-option, .toast, .modal-card, .mvp-card, .notice, .fan-card, .button:not(.ghost), .add-button, .group-chip, .session-chip, .top-button) {
+  border-color: transparent;
+  border-radius: var(--wobble);
+  background: var(--sketch-fill, transparent);
+}
+
+:root[data-theme='sketch']
+  :is(.panel, .stage, .vote-card, .tally-row, .role-tile, .word-tile, .category-option, .toast, .modal-card, .mvp-card, .notice, .fan-card, .button:not(.ghost), .add-button, .group-chip, .session-chip, .top-button)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--frame-width, 2px) var(--frame-style, solid) var(--ink);
+  border-radius: inherit;
+  pointer-events: none;
+  filter: url(#boil-1);
+  animation: boil 0.45s steps(1) infinite;
+}
+
+/* Every other box is drawn the other way round, so a list doesn't look stamped. */
+:root[data-theme='sketch'] :is(.vote-card, .category-option, .tally-row, .role-tile):nth-child(even),
+:root[data-theme='sketch'] .panel:nth-of-type(even) {
+  border-radius: var(--wobble-2);
+}
+
+:root[data-theme='sketch'] .panel:nth-of-type(odd) {
+  rotate: -0.35deg;
+}
+
+:root[data-theme='sketch'] .panel:nth-of-type(even) {
+  rotate: 0.35deg;
+}
+
+:root[data-theme='sketch'] .vote-card:nth-child(odd) {
+  rotate: -0.8deg;
+}
+
+:root[data-theme='sketch'] .vote-card:nth-child(even) {
+  rotate: 0.7deg;
+}
+
+/* ==========================================================================
+   The sketchbook
+   ========================================================================== */
+
+:root[data-theme='sketch'] .backdrop {
+  background: var(--paper);
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(110, 90, 60, 0.13));
+}
+
+:root[data-theme='sketch'] .grain {
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  filter: grayscale(1);
+}
+
+.sketch-filters {
+  position: absolute;
+}
+
+/* Margin doodles in pencil: each is drawn, lingers, is rubbed out and drawn again, in turn,
+   bobbing gently on the page meanwhile. */
+.doodle,
+.flight {
+  position: absolute;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.doodle {
+  opacity: 0.17;
+}
+
+:root[data-theme='sketch'] .doodle {
+  animation:
+    boil 0.45s steps(1) infinite,
+    bob 5s ease-in-out infinite alternate;
+}
+
+:root[data-theme='sketch'] .doodle:nth-child(even) {
+  animation-duration: 0.45s, 6.5s;
+}
+
+.doodle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: doodle-life 13s ease-in-out infinite both;
+  animation-delay: inherit;
+}
+
+@keyframes doodle-life {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  16%,
+  76% {
+    stroke-dashoffset: 0;
+  }
+  90%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes bob {
+  to {
+    translate: 0 -9px;
+  }
+}
+
+/* Question marks floating up the page, swaying and turning a little as they go. */
+.question {
+  position: absolute;
+  bottom: -40px;
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+  opacity: 0;
+  animation: question-rise linear infinite;
+}
+
+@keyframes question-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-12deg);
+  }
+  12%,
+  75% {
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate(var(--sway), -55vh) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, -110vh) rotate(-8deg);
+  }
+}
+
+/* Two paper airplanes follow separate continuous SVG motion paths. */
+.flight {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: url(#boil-3);
+}
+
+.flight-trail {
+  stroke-width: 1.6;
+  stroke-dasharray: 4 6;
+  opacity: 0.3;
+}
+
+.flight-plane {
+  fill: #faf8f2;
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   Type
+   ========================================================================== */
+
+:root[data-theme='sketch'] :is(.eyebrow, .list-header, .meta, .field-label, .category-line, .round-meta, .back-button) {
+  letter-spacing: 0.14em;
+}
+
+:root[data-theme='sketch'] .eyebrow {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+:root[data-theme='sketch'] :is(.hero-title, .verdict-title) {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+:root[data-theme='sketch'] .hero-title {
+  rotate: -3deg;
+  animation:
+    rise 1.2s var(--ease) 0.15s backwards,
+    boil 0.45s steps(1) infinite;
+}
+
+:root[data-theme='sketch'] :is(.screen-title, .pass-name, .stage-name, .round-title, .mvp-name, .verdict-role) {
+  font-weight: 700;
+}
+
+:root[data-theme='sketch'] .screen-title {
+  font-size: 2.9rem;
+  line-height: 1;
+}
+
+/* A squiggle under each title, drawn left to right. */
+:root[data-theme='sketch'] .screen-title::after {
+  content: '';
+  display: block;
+  width: min(100%, 230px);
+  height: 12px;
+  margin-top: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7C25 2 45 11 70 6s50-4 75 1 40 2 52-3' fill='none' stroke='%231b1a17' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+  animation: write 0.8s ease-out 0.3s both;
+}
+
+/* Handwriting appears left to right, as if being written. */
+@keyframes write {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -5% -20% 0);
+  }
+}
+
+:root[data-theme='sketch'] :is(.hero-tagline, .stage-text, .card-prompt-text, .verdict-lead, .verdict-sub, .verdict-note, .card-note) {
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+:root[data-theme='sketch'] .error {
+  text-decoration: underline wavy;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   Controls
+   ========================================================================== */
+
+:root[data-theme='sketch'] .button {
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+/* The main button is filled in with a marker, strokes still showing. */
+:root[data-theme='sketch'] .button.primary {
+  --sketch-fill: repeating-linear-gradient(-62deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 7px), var(--ink);
+  color: var(--paper);
+}
+
+:root[data-theme='sketch'] .button.primary::after {
+  display: none;
+}
+
+/* Danger is shaded in hard pencil, with a heavier outline. */
+:root[data-theme='sketch'] .button.danger {
+  --sketch-fill: var(--hatch-light);
+  --frame-width: 3px;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* Plain buttons are just underlined words, the way you'd write a link in a notebook. */
+:root[data-theme='sketch'] .button.ghost {
+  color: var(--muted);
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+
+:root[data-theme='sketch'] .button:active:not(:disabled) {
+  transform: scale(0.97) rotate(-1deg);
+}
+
+:root[data-theme='sketch'] .top-button {
+  background: rgba(var(--bg-rgb), 0.85);
+  color: var(--ink);
+}
+
+:root[data-theme='sketch'] .add-button {
+  --sketch-fill: var(--ink);
+  color: var(--paper);
+}
+
+/* Fields are a line to write on. */
+:root[data-theme='sketch'] .text-input {
+  border: none;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  padding: 0 4px;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+}
+
+:root[data-theme='sketch'] .text-input:focus {
+  border-bottom-width: 3px;
+  box-shadow: none;
+}
+
+:root[data-theme='sketch'] .text-input::placeholder {
+  color: var(--faint);
+}
+
+:root[data-theme='sketch'] .segmented {
+  border: 2px solid var(--ink);
+  border-radius: var(--wobble);
+}
+
+/* The chosen option is shaded in. */
+:root[data-theme='sketch'] .segmented::before {
+  background: var(--hatch);
+}
+
+:root[data-theme='sketch'] .segment {
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+:root[data-theme='sketch'] .segment + .segment {
+  border-left: 1.5px dashed rgba(var(--ink-rgb), 0.4);
+}
+
+:root[data-theme='sketch'] .segment.selected {
+  color: var(--ink);
+}
+
+:root[data-theme='sketch'] .category-option.selected {
+  --sketch-fill: var(--hatch-light);
+  --frame-width: 2.5px;
+}
+
+:root[data-theme='sketch'] .category-check {
+  border: 2px solid var(--ink);
+  border-radius: 4px 6px 3px 7px;
+}
+
+:root[data-theme='sketch'] .category-option.selected .category-check {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:root[data-theme='sketch'] .mini-stepper {
+  border-color: rgba(var(--ink-rgb), 0.4);
+  border-radius: var(--wobble);
+}
+
+:root[data-theme='sketch'] .player-row {
+  border-bottom: 1.5px solid rgba(var(--ink-rgb), 0.22);
+}
+
+:root[data-theme='sketch'] .strip-item.current {
+  border-bottom: 2.5px solid var(--ink);
+}
+
+:root[data-theme='sketch'] .dot.active {
+  background: var(--ink);
+}
+
+:root[data-theme='sketch'] .group-chip.seated {
+  --sketch-fill: var(--hatch-light);
+}
+
+/* ==========================================================================
+   Roles by pattern: Civilian outlined, Undercover shaded, Mr. White dashed
+   ========================================================================== */
+
+:root[data-theme='sketch'] :is(.role-tile, .word-tile, .fan-card).undercover {
+  --sketch-fill: var(--hatch);
+}
+
+:root[data-theme='sketch'] :is(.role-tile, .word-tile, .fan-card).mrwhite,
+:root[data-theme='sketch'] .verdict-card.mrwhite .verdict-back {
+  --frame-style: dashed;
+}
+
+:root[data-theme='sketch'] .role-tag {
+  border: 1.5px solid var(--ink);
+  border-radius: var(--wobble);
+  color: var(--ink);
+}
+
+:root[data-theme='sketch'] .role-tag.undercover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:root[data-theme='sketch'] .role-tag:not(.civilian, .undercover) {
+  border-style: dashed;
+}
+
+:root[data-theme='sketch'] .balance-bar {
+  height: 9px;
+}
+
+:root[data-theme='sketch'] .balance-bar span {
+  border: 1.5px solid var(--ink);
+  border-radius: var(--wobble);
+}
+
+:root[data-theme='sketch'] .balance-bar .civilian {
+  background: var(--ink);
+}
+
+:root[data-theme='sketch'] .balance-bar .undercover {
+  background: var(--hatch);
+}
+
+:root[data-theme='sketch'] .balance-bar .mrwhite {
+  border-style: dashed;
+  background: none;
+}
+
+/* ==========================================================================
+   Cards and states
+   ========================================================================== */
+
+:root[data-theme='sketch'] .fan-card {
+  --sketch-fill: #faf8f2;
+  box-shadow: 3px 4px 0 rgba(var(--ink-rgb), 0.18);
+}
+
+:root[data-theme='sketch'] .fan-card.mrwhite {
+  border-color: transparent;
+}
+
+:root[data-theme='sketch'] :is(.vote-card.selected, .tally-row.leader) {
+  --sketch-fill: var(--hatch);
+  --frame-width: 3px;
+}
+
+:root[data-theme='sketch'] :is(.vote-card.tied, .tally-row.tied) {
+  --sketch-fill: var(--crosshatch);
+  --frame-width: 3px;
+}
+
+:root[data-theme='sketch'] :is(.vote-mark, .vote-card.tied .vote-mark) {
+  color: var(--ink);
+}
+
+:root[data-theme='sketch'] .stage.time-up {
+  --sketch-fill: var(--hatch-light);
+  --frame-width: 3px;
+}
+
+:root[data-theme='sketch'] .tally-bar {
+  height: 6px;
+  background: rgba(var(--ink-rgb), 0.12);
+}
+
+:root[data-theme='sketch'] :is(.tally-bar span, .tally-row.leader .tally-bar span) {
+  background: var(--ink);
+}
+
+:root[data-theme='sketch'] .notice.fail {
+  --sketch-fill: var(--hatch-light);
+}
+
+:root[data-theme='sketch'] :is(.notice.success, .notice.fail) {
+  color: var(--ink);
+}
+
+:root[data-theme='sketch'] :is(.mvp-tag, .standing-gain) {
+  border-radius: 3px 6px 4px 5px;
+}
+
+:root[data-theme='sketch'] .mvp-tag {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:root[data-theme='sketch'] .standing-gain {
+  color: var(--ink);
+}
+
+:root[data-theme='sketch'] :is(.stage-icon, .empty-icon, .modal-icon, .slide-icon) {
+  border: 2px solid var(--ink);
+  border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  color: var(--ink);
+}
+
+:root[data-theme='sketch'] .modal::backdrop {
+  background: rgba(var(--bg-rgb), 0.78);
+}
+
+:root[data-theme='sketch'] .modal-card {
+  --sketch-fill: #faf8f2;
+  box-shadow: 5px 6px 0 rgba(var(--ink-rgb), 0.2);
+}
+
+:root[data-theme='sketch'] .toast {
+  --sketch-fill: #faf8f2;
+}
+
+:root[data-theme='sketch'] .timer-track {
+  stroke: rgba(var(--ink-rgb), 0.28);
+  stroke-dasharray: 2 6;
+}
+
+/* Running out: the ring breaks up and the time is scribbled under. */
+:root[data-theme='sketch'] .timer-progress.urgent {
+  stroke-dasharray: 6 4;
+}
+
+:root[data-theme='sketch'] .timer-text.urgent {
+  text-decoration: underline wavy;
+  text-underline-offset: 6px;
+}
+
+/* Players: a pen circle with initials, shaded on one side in their seat's shade of grey. */
+:root[data-theme='sketch'] .monogram {
+  border: 2px solid var(--ink);
+  background: #faf8f2;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+:root[data-theme='sketch'] .monogram::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(-45deg, var(--ring) 0 1.2px, transparent 1.2px 4px);
+  -webkit-mask: radial-gradient(circle at 32% 30%, transparent 58%, #000 61%);
+  mask: radial-gradient(circle at 32% 30%, transparent 58%, #000 61%);
+  filter: grayscale(1) brightness(0.55);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   The crest draws itself
+   ========================================================================== */
+
+:root[data-theme='sketch'] .emblem :is(.ring, .art-hat > *) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    draw 1.5s ease-out 0.2s forwards,
+    ink-in 1.9s ease 0.2s both;
+}
+
+/* Fills arrive once their outline is drawn. */
+@keyframes ink-in {
+  0%,
+  60% {
+    fill-opacity: 0;
+  }
+  100% {
+    fill-opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   The secret cards
+   ========================================================================== */
+
+:root[data-theme='sketch'] :is(.flip-face, .verdict-face) {
+  border-radius: var(--wobble);
+}
+
+/* The card back: a pencil sunburst around the inked crest. */
+:root[data-theme='sketch'] :is(.flip-front, .verdict-front) {
+  border: 2.5px solid var(--ink);
+  background:
+    repeating-conic-gradient(from 0deg at 50% 42%, rgba(var(--ink-rgb), 0.07) 0deg 2.5deg, transparent 2.5deg 12deg),
+    #faf8f2;
+  box-shadow: 6px 7px 0 rgba(var(--ink-rgb), 0.16);
+}
+
+:root[data-theme='sketch'] :is(.flip-face, .verdict-face)::before {
+  border: 1.5px dashed rgba(var(--ink-rgb), 0.35);
+  border-radius: var(--wobble-2);
+}
+
+:root[data-theme='sketch'] .card-corner {
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+/* The word: written onto a ruled index card. */
+:root[data-theme='sketch'] .flip-back {
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  background:
+    linear-gradient(90deg, transparent 40px, rgba(var(--ink-rgb), 0.35) 40px 41.5px, transparent 41.5px),
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(var(--ink-rgb), 0.12) 31px 32px),
+    #fbf9f3;
+  box-shadow: 6px 7px 0 rgba(var(--ink-rgb), 0.16);
+}
+
+:root[data-theme='sketch'] .flip-back::before {
+  display: none;
+}
+
+:root[data-theme='sketch'] .flip-back .eyebrow.dark {
+  color: var(--muted);
+}
+
+:root[data-theme='sketch'] .secret-word {
+  font-size: 4.3rem;
+  font-weight: 700;
+  rotate: -3deg;
+}
+
+:root[data-theme='sketch'] .secret-word.long {
+  font-size: 3rem;
+}
+
+:root[data-theme='sketch'] .secret-word.xlong {
+  font-size: 2.2rem;
+}
+
+/* "You are Mr. White" has to fit two lines of the card. */
+:root[data-theme='sketch'] .flip-back.mrwhite .secret-word {
+  font-size: 3.1rem;
+}
+
+/* Each time the card turns over, the word is written out again. */
+:root[data-theme='sketch'] .flip-card.flipped .secret-word {
+  animation: write 0.9s cubic-bezier(0.5, 0, 0.5, 1) 0.3s both;
+}
+
+/* The rule under the word becomes a quick pen flourish. */
+:root[data-theme='sketch'] .card-rule {
+  width: 110px;
+  height: 12px;
+  opacity: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7C25 2 45 11 70 6s50-4 75 1 40 2 52-3' fill='none' stroke='%231b1a17' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+}
+
+:root[data-theme='sketch'] .flip-card.flipped .card-rule {
+  animation: write 0.5s ease-out 1.1s both;
+}
+
+/* Mr. White's card: no lines to write on, only a dashed outline and pencil shading. */
+:root[data-theme='sketch'] .flip-back.mrwhite {
+  border: 2.5px dashed var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 30%, #fbf9f3 0 28%, transparent 46%),
+    var(--crosshatch),
+    #fbf9f3;
+}
+
+:root[data-theme='sketch'] .mrwhite-icon {
+  color: var(--ink);
+}
+
+:root[data-theme='sketch'] .question-mark {
+  font-size: 7rem;
+  color: var(--ink);
+}
+
+:root[data-theme='sketch'] .verdict-back {
+  border: 2.5px solid var(--ink);
+  background: #faf8f2;
+  box-shadow: 6px 7px 0 rgba(var(--ink-rgb), 0.16);
+}
+
+:root[data-theme='sketch'] .verdict-card.undercover .verdict-back {
+  background: var(--hatch-light), #faf8f2;
+}
+
+/* ==========================================================================
+   Celebration
+   ========================================================================== */
+
+/* Champagne bubbles become little pen-drawn circles floating up the page. */
+:root[data-theme='sketch'] .champagne span {
+  border: 1.5px solid var(--ink);
+  background: none;
+}
+
+:root[data-theme='sketch'] .verdict-title {
+  rotate: -2deg;
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+/* Forward: the page turns away like a sketchbook leaf, revealing the next one beneath.
+   Back: the previous page turns back over. The turning page gets paper behind its ink. */
+html[data-theme='sketch'][data-transition='forward']::view-transition-old(root) {
+  z-index: 1;
+  background: var(--paper);
+  transform-origin: 0 50%;
+  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.12);
+  animation: page-away 0.65s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+html[data-theme='sketch'][data-transition='forward']::view-transition-new(root) {
+  animation: page-under 0.4s ease 0.2s both;
+}
+
+html[data-theme='sketch'][data-transition='back']::view-transition-old(root) {
+  animation: page-under-out 0.35s ease both;
+}
+
+html[data-theme='sketch'][data-transition='back']::view-transition-new(root) {
+  z-index: 1;
+  background: var(--paper);
+  transform-origin: 0 50%;
+  animation: page-back 0.65s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+@keyframes page-away {
+  0% {
+    transform: perspective(1800px) rotateY(0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1800px) rotateY(-100deg);
+    opacity: 0;
+  }
+}
+
+@keyframes page-back {
+  0% {
+    transform: perspective(1800px) rotateY(-100deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+}
+
+@keyframes page-under {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-under-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Speakers are dealt like cards: tossed off to one side, the next tossed in from the other. */
+html[data-theme='sketch'][data-transition='next']::view-transition-old(stage) {
+  animation: toss-left 0.4s ease-in both;
+}
+
+html[data-theme='sketch'][data-transition='next']::view-transition-new(stage) {
+  animation: toss-in-right 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+}
+
+html[data-theme='sketch'][data-transition='prev']::view-transition-old(stage) {
+  animation: toss-right 0.4s ease-in both;
+}
+
+html[data-theme='sketch'][data-transition='prev']::view-transition-new(stage) {
+  animation: toss-in-left 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+}
+
+@keyframes toss-left {
+  to {
+    opacity: 0;
+    transform: translateX(-70px) rotate(-7deg);
+  }
+}
+
+@keyframes toss-right {
+  to {
+    opacity: 0;
+    transform: translateX(70px) rotate(7deg);
+  }
+}
+
+@keyframes toss-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(70px) rotate(6deg);
+  }
+}
+
+@keyframes toss-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-70px) rotate(-6deg);
+  }
+}
+
+/* Eliminations and the verdict: the page is wiped and the result inked in, left to right. */
+html[data-theme='sketch'][data-transition='reveal']::view-transition-old(root) {
+  animation: page-under-out 0.4s ease both;
+}
+
+html[data-theme='sketch'][data-transition='reveal']::view-transition-new(root) {
+  animation: ink-wipe 0.85s cubic-bezier(0.6, 0, 0.3, 1) 0.15s both;
+}
+
+@keyframes ink-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

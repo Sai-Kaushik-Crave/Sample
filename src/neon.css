@@ -1,0 +1,82 @@
+/* Neon Noir: violet glass, magenta signage and a city in the rain. */
+:root[data-theme='neon'] {
+  --bg: #0b0815; --bg-rgb: 11, 8, 21; --bg-top: #171025;
+  --bg-raised: #191126; --bg-raised-rgb: 25, 17, 38;
+  --surface: #d2b1ff08; --surface-2: #d2b1ff13;
+  --line-rgb: 184, 118, 246;
+  --text: #f4efff; --text-rgb: 244, 239, 255;
+  --muted: #b5a6ca; --faint: #9483ad;
+  --accent-1: #f5c5ff; --accent-2: #c37aff; --accent-3: #e64cce;
+  --accent-rgb: 195, 122, 255; --accent-light-rgb: 245, 197, 255;
+  --accent-gradient: linear-gradient(120deg, #cb9aff, #f196e2);
+  --on-accent: #200e30;
+  --title-gradient: linear-gradient(180deg, #fff, #e4d1ff);
+  --title-light: #f4efff; --nebula-rgb: 164, 59, 230;
+  --civilian: #a8c4ff; --undercover: #f285c9; --undercover-rgb: 242, 133, 201;
+  --mrwhite: #f4efff; --danger: #ff80ac; --danger-rgb: 255, 128, 172;
+  --danger-gradient: linear-gradient(135deg, #d94687, #872e6e);
+  --success: #8eddbf;
+  --monogram-bg: radial-gradient(circle at 30% 20%, #49305c, #140c20 75%);
+  --serif: 'Inter', system-ui, sans-serif;
+  color-scheme: dark;
+}
+.neon-city { position: absolute; inset: 0; overflow: hidden; background: #0b0815; }
+.neon-haze { position: absolute; width: 85vmin; height: 100vmin; filter: blur(20px); opacity: 0.65; }
+.neon-haze.violet { top: -22%; left: -25%; background: radial-gradient(ellipse, #663fa252, transparent 68%); animation: neon-drift 20s ease-in-out infinite alternate; }
+.neon-haze.pink { bottom: -25%; right: -30%; background: radial-gradient(ellipse, #bf2b8e42, transparent 65%); animation: neon-drift 26s ease-in-out infinite alternate-reverse; }
+.neon-skyline { position: absolute; inset: 25% 0 5%; display: flex; align-items: flex-end; gap: 3px; opacity: 0.45; }
+.neon-skyline span {
+  position: relative; flex: 1;
+  background: repeating-linear-gradient(0deg, transparent 0 22px, #b488ef13 22px 24px), #100d1c;
+  border-top: 1px solid #a777d94d;
+  border-inline: 1px solid #8450ad26;
+}
+.neon-skyline span:nth-child(3n)::after {
+  content: ''; position: absolute; right: 4px; top: 8%; height: 24%; width: 2px;
+  background: #c469ee; box-shadow: 0 0 14px #e154d3;
+  opacity: 0.6; animation: neon-sign 11s ease-in-out infinite;
+  animation-delay: calc(var(--building) * -1s);
+}
+.neon-blinds { position: absolute; inset: -20% 35% 30% -35%; background: repeating-linear-gradient(0deg, transparent 0 24px, #c597ff0d 24px 29px); transform: rotate(-25deg); mask-image: linear-gradient(90deg, #000, transparent); }
+.neon-rain { position: absolute; inset: -100% -10%; background: repeating-linear-gradient(104deg, transparent 0 61px, #dbc7ff16 62px, transparent 63px 121px); opacity: 0.2; animation: neon-rainfall 13s linear infinite; }
+.neon-floor { position: absolute; inset: 65% 0 0; background: linear-gradient(transparent, #0b0815 90%); }
+@keyframes neon-drift { to { transform: translate(10%, 8%) scale(1.12); opacity: 0.9; } }
+@keyframes neon-rainfall { to { transform: translate(-40px, 18%); } }
+@keyframes neon-sign { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.85; } }
+
+:root[data-theme='neon'] .neon-emblem { color: #e7a4ff; filter: drop-shadow(0 0 5px #b657e99c) drop-shadow(0 0 20px #e04bd342); }
+.neon-ring { opacity: 0.7; transform-origin: 80px 80px; animation: fingerprint-orbit 40s linear infinite; }
+.fingerprint-lines { animation: fingerprint-glow 6s ease-in-out infinite alternate; }
+@keyframes fingerprint-orbit { to { transform: rotate(360deg); } }
+@keyframes fingerprint-glow { to { opacity: 0.65; } }
+:root[data-theme='neon'] .hero-title { font-weight: 600; letter-spacing: -0.065em; }
+:root[data-theme='neon'] .hero-tagline { font: 400 0.95rem/1.6 var(--sans); letter-spacing: 0.08em; }
+:root[data-theme='neon'] .home-screen .fan-card {
+  background: linear-gradient(145deg, #241432, #100c19); color: #f2d8ff;
+  border: 1px solid #ac62cf; border-radius: 9px;
+  box-shadow: inset 0 0 0 3px #120d1c, inset 0 0 0 4px #b65fe432, 0 0 14px #a437dc20, 0 18px 30px #0008;
+  font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1rem;
+}
+:root[data-theme='neon'] .home-screen .fan-card.mrwhite { border-color: #ef8ce3; box-shadow: 0 0 18px #dd48be30, 0 18px 30px #0008; }
+:root[data-theme='neon'] .role-portrait { background-image: url('/art/neon-portraits.png'); background-size: 300% 100%; border-radius: 3px; }
+:root[data-theme='neon'] :is(.panel, .stage, .modal-card, .mvp-card, .vote-card) { background: linear-gradient(145deg, #261a36ed, #100d1bec); border: 1px solid #be83f331; box-shadow: inset 0 1px #ebc6ff0d, 0 12px 30px #0003; }
+:root[data-theme='neon'] :is(.screen-title, .round-title, .verdict-title, .pass-name) { letter-spacing: -0.04em; }
+:root[data-theme='neon'] .button { border-radius: 12px; }
+:root[data-theme='neon'] .button.primary { background: linear-gradient(135deg, #432259, #30172f); color: #fcecff; border: 1px solid #df8ee6; box-shadow: inset 0 0 14px #c14ddc18, 0 0 16px #b84ad12b; }
+:root[data-theme='neon'] .button.primary::after { background: linear-gradient(110deg, transparent, #ef9cff20, transparent); }
+:root[data-theme='neon'] .text-input:focus { border-color: #dc9bff; box-shadow: 0 0 0 3px #ba6dff1f; }
+:root[data-theme='neon'] .segment.selected { background: #7e489336; color: #f5d5ff; }
+:root[data-theme='neon'] :is(.vote-card.selected, .tally-row.leader, .category-option.selected) { border-color: #d78be9; background: #572e6c44; }
+:root[data-theme='neon'] .flip-front,
+:root[data-theme='neon'] .verdict-front { background: radial-gradient(ellipse at 50% 20%, #442258, #110c1c 70%); border-color: #b874e6; }
+:root[data-theme='neon'] .flip-back { background: linear-gradient(140deg, #e9dcf4, #fff5ff); }
+:root[data-theme='neon'] .flip-back.mrwhite { background: linear-gradient(140deg, #251333, #0e0b16); color: #f3e2ff; }
+:root[data-theme='neon'] .flip-back.mrwhite .eyebrow { color: #c69be0; }
+:root[data-theme='neon'] .word-tile { background: #20142d; border-color: #ba76d54d; }
+:root[data-theme='neon'] .word-tile.undercover { background: #2d1326; }
+:root[data-theme='neon'] .timer-progress { filter: drop-shadow(0 0 4px #cb77ff66); }
+:root[data-theme='neon'] :is(button, input):focus-visible { outline: 2px solid #e2b4ff; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .neon-rain { display: none; }
+  .neon-haze, .neon-skyline span::after, .neon-ring, .fingerprint-lines { animation: none; }
+}

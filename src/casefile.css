@@ -1,0 +1,1445 @@
+/* ==========================================================================
+   Case File theme: a detective's corkboard at night. Everything is pinned to it:
+   index cards, manila folders and photos, typed on an old typewriter and marked with
+   red rubber stamps. The vote is a row of suspects' photos joined by red string; the
+   word is typed out letter by letter; verdicts are stamped GUILTY or INNOCENT.
+   The board is dark and its paper light, so paper re-inks the tokens for what sits on
+   it. Applies only while <html data-theme="casefile">.
+   ========================================================================== */
+
+/* A typewriter with a worn ribbon for titles, names and words; a clean typewriter face for
+   everything else; a quick hand for pencilled notes. Scaled to sit where Classic's sizes
+   were tuned. Fetched only once used. */
+@font-face {
+  font-family: 'Case Type';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  size-adjust: 80%;
+  src: url('@fontsource/special-elite/files/special-elite-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Case Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  size-adjust: 92%;
+  src: url('@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Case Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  size-adjust: 92%;
+  src: url('@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Case Hand';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  size-adjust: 120%;
+  src: url('@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+:root[data-theme='casefile'] {
+  /* The board. */
+  --bg: #1c1611;
+  --bg-rgb: 28, 22, 17;
+  --bg-top: #2a1f16;
+  --bg-raised: #2a211a;
+  --bg-raised-rgb: 42, 33, 26;
+  --surface: rgba(239, 229, 207, 0.04);
+  --surface-2: rgba(239, 229, 207, 0.08);
+  --line-rgb: 239, 229, 207;
+  --text: #efe5cf;
+  --text-rgb: 239, 229, 207;
+  --muted: #b9ab90;
+  --faint: #847760;
+  --accent-1: #f2dfb0;
+  --accent-2: #e46a58;
+  --accent-3: #9c3a2e;
+  --accent-rgb: 228, 106, 88;
+  --accent-light-rgb: 242, 223, 176;
+  --accent-gradient: linear-gradient(180deg, #e2c88f, #cfae6c);
+  --on-accent: #241d15;
+  --title-gradient: none;
+  --title-light: #efe5cf;
+  --nebula-rgb: 255, 196, 120;
+  --civilian: #8fbf98;
+  --undercover: #e46a58;
+  --undercover-rgb: 228, 106, 88;
+  --mrwhite: #efe5cf;
+  --danger: #e46a58;
+  --danger-rgb: 228, 106, 88;
+  --danger-gradient: linear-gradient(180deg, #c8463b, #a8322a);
+  --success: #8fbf98;
+  --serif: 'Case Type', 'Courier New', monospace;
+  --sans: 'Case Mono', 'Courier New', monospace;
+  --hand: 'Case Hand', 'Caveat', cursive;
+  /* Red stamp ink: brighter on the dark board, deeper on paper (paper resets it). */
+  --stamp: #e46a58;
+  /* The materials. */
+  --ink: #241d15;
+  --paper: #efe7d3;
+  --paper-sheet:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.4), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(110, 90, 60, 0.03) 0 1px, transparent 1px 3px),
+    #efe7d3;
+  --manila-sheet:
+    repeating-linear-gradient(97deg, rgba(120, 85, 35, 0.05) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 25% 12%, #e7cf9a, #d5b679 60%, #c9a86a);
+  /* An index card: a red rule under the heading, blue ones below. */
+  --index-card:
+    linear-gradient(transparent 46px, rgba(196, 70, 58, 0.42) 46px 47.5px, transparent 47.5px),
+    repeating-linear-gradient(180deg, transparent 0 23px, rgba(80, 120, 170, 0.17) 23px 24px) 0 48px / 100% 100% no-repeat,
+    radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.45), transparent 55%),
+    #f3ecdb;
+  --pinned: 0 14px 26px -8px rgba(0, 0, 0, 0.65), 0 2px 4px rgba(0, 0, 0, 0.35);
+  /* Flecks where a rubber stamp's ink didn't take. */
+  --stamp-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.4 0 0 0 2.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  --paperclip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 46'%3E%3Cpath d='M5 12v23a3.5 3.5 0 0 0 7 0V8a5 5 0 0 0-10 0v29a6.5 6.5 0 0 0 13 0V14' fill='none' stroke='%23c4c7cc' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  color-scheme: dark;
+  /* The typewriter faces have no italic, and Special Elite no bold: never fake them. */
+  font-synthesis: none;
+}
+
+/* Paper re-inks everything on it: dark ink, deep red stamps, ruled lines. */
+:root[data-theme='casefile']
+  :where(.hero, .panel, .stage, .mvp-card, .modal-card, .toast, .notice, .tally-row, .word-tile, .flip-face, .verdict-face, .vote-card, .fan-card, .session-chip, .back-button, .top-button, .button.primary, .text-input, .screen-title, .pass-name, .hero-title, .add-button, .group-chip) {
+  --text: #241d15;
+  --text-rgb: 36, 29, 21;
+  --muted: #5f5444;
+  --faint: #8b7f6a;
+  --line-rgb: 60, 45, 30;
+  --line: rgba(60, 45, 30, 0.2);
+  --line-strong: rgba(60, 45, 30, 0.42);
+  --surface: rgba(60, 45, 30, 0.04);
+  --surface-2: rgba(60, 45, 30, 0.08);
+  --accent-1: #241d15;
+  --accent-2: #a8322a;
+  --accent-3: #6b5a44;
+  --accent-rgb: 168, 50, 42;
+  --civilian: #3d6b4a;
+  --undercover: #a8322a;
+  --undercover-rgb: 168, 50, 42;
+  --mrwhite: #241d15;
+  --success: #3d6b4a;
+  --bg-rgb: 239, 231, 211;
+  --stamp: #a8322a;
+  color: var(--text);
+}
+
+/* ==========================================================================
+   The board
+   ========================================================================== */
+
+:root[data-theme='casefile'] .backdrop {
+  background: var(--bg);
+}
+
+/* Cork, lit warm from a desk lamp at the top left and falling into shadow at the edges. */
+.board {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.6) 100%),
+    radial-gradient(rgba(255, 220, 170, 0.06) 1px, transparent 1.5px) 0 0 / 7px 7px,
+    radial-gradient(rgba(0, 0, 0, 0.28) 1px, transparent 1.6px) 3px 4px / 9px 9px,
+    radial-gradient(rgba(190, 140, 90, 0.08) 1.5px, transparent 2px) 1px 2px / 13px 11px,
+    radial-gradient(ellipse 90% 70% at 25% 8%, #5a412b, #36271b 55%, #221912);
+}
+
+:root[data-theme='casefile'] .grain {
+  opacity: 0.32;
+}
+
+/* The lamp's glow, with the faintest flicker. */
+.lamp {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 22% 4%, rgba(255, 196, 120, 0.2), transparent 70%);
+  animation: lamp-flicker 9s linear infinite;
+}
+
+@keyframes lamp-flicker {
+  0%,
+  41%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0.86;
+  }
+  44% {
+    opacity: 0.96;
+  }
+}
+
+/* Streetlight through the window blinds, slanting across the board. It drifts as the night
+   goes on, a car's headlights sweep through it now and then, and rain runs down it. */
+.window-light {
+  position: absolute;
+  top: 2%;
+  right: -22%;
+  width: 92%;
+  height: 64%;
+  overflow: hidden;
+  background: repeating-linear-gradient(180deg, rgba(200, 214, 255, 0.075) 0 18px, transparent 18px 31px);
+  transform: skewY(-12deg);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 72%);
+  animation: blinds-drift 40s ease-in-out infinite alternate;
+}
+
+.window-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(255, 236, 200, 0.16) 0 18px, transparent 18px 31px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 45%, #000 55%, transparent 70%);
+  mask-image: linear-gradient(90deg, transparent 30%, #000 45%, #000 55%, transparent 70%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  opacity: 0;
+  animation: headlights 23s ease-in-out 4s infinite;
+}
+
+@keyframes blinds-drift {
+  to {
+    translate: -14px 10px;
+    opacity: 0.75;
+  }
+}
+
+@keyframes headlights {
+  0% {
+    opacity: 0;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 1;
+  }
+  15%,
+  100% {
+    opacity: 0;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+.raindrop {
+  position: absolute;
+  top: -24px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5));
+  animation: trickle linear infinite;
+}
+
+@keyframes trickle {
+  to {
+    transform: translate(4px, 70vh);
+  }
+}
+
+.mote {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 214, 160, 0.7);
+  opacity: 0;
+  animation: dust-rise linear infinite;
+}
+
+/* ==========================================================================
+   Materials: stamps, tape, pins
+   ========================================================================== */
+
+/* A rubber stamp: a ragged box in red ink, inked a little unevenly, set down at a slant. */
+:root[data-theme='casefile'] :where(.verdict-card.flipped .verdict-back, .flip-back, .verdict-hero)::after,
+:root[data-theme='casefile'] .eyebrow:not(.dark) {
+  -webkit-mask-image: var(--stamp-mask);
+  mask-image: var(--stamp-mask);
+  -webkit-mask-size: 180px;
+  mask-size: 180px;
+}
+
+:root[data-theme='casefile'] .eyebrow:not(.dark) {
+  width: fit-content;
+  padding: 3px 8px 2px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--serif);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--stamp);
+  rotate: -2deg;
+}
+
+:root[data-theme='casefile'] :is(.pass, .verdict-hero, .card-prompt, .counting, .verdict-face, .word-tile, .mvp-card) > .eyebrow {
+  margin-inline: auto;
+}
+
+/* Stamps that come down hard on a verdict (each sets its own words and slant). */
+:root[data-theme='casefile'] :where(.verdict-card.flipped .verdict-back, .flip-back, .verdict-hero)::after {
+  position: absolute;
+  z-index: 2;
+  padding: 4px 12px 3px;
+  border: 3px solid currentColor;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px transparent, inset 0 0 0 3.5px currentColor;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--stamp);
+  pointer-events: none;
+}
+
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+  55% {
+    opacity: 0.95;
+    transform: scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Masking tape and pushpins hold the paper up. */
+:root[data-theme='casefile'] :is(.panel, .stage, .mvp-card, .modal-card, .notice, .tally-row, .toast) {
+  position: relative;
+}
+
+:root[data-theme='casefile'] :is(.panel, .stage, .mvp-card, .modal-card)::before,
+:root[data-theme='casefile'] :is(.screen-title, .pass-name)::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -9px;
+  left: 50%;
+  width: 86px;
+  height: 20px;
+  margin-left: -43px;
+  background: linear-gradient(rgba(240, 232, 205, 0.62), rgba(225, 214, 180, 0.55));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  clip-path: polygon(0 12%, 4% 0, 96% 8%, 100% 0, 98% 50%, 100% 100%, 95% 90%, 4% 100%, 0 86%, 3% 50%);
+  rotate: -3deg;
+  pointer-events: none;
+}
+
+/* Every other card is pinned instead. */
+:root[data-theme='casefile'] .panel:nth-of-type(even)::before,
+:root[data-theme='casefile'] .tally-row::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -5px;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, #d94a3a, #8f2219 72%);
+  box-shadow: 1px 3px 3px rgba(0, 0, 0, 0.5);
+  clip-path: none;
+  rotate: 0deg;
+}
+
+/* ==========================================================================
+   Type
+   ========================================================================== */
+
+:root[data-theme='casefile'] :is(.list-header, .meta, .field-label, .category-line, .round-meta, .back-button, .eyebrow.dark) {
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+/* Titles are typed onto a label and taped to the board. */
+:root[data-theme='casefile'] :is(.screen-title, .pass-name) {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 16px 9px;
+  background: var(--paper-sheet);
+  box-shadow: var(--pinned);
+  font-weight: 400;
+  rotate: -0.8deg;
+}
+
+:root[data-theme='casefile'] .screen-title {
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+
+/* A title's tape goes across its corner. */
+:root[data-theme='casefile'] :is(.screen-title, .pass-name)::before {
+  top: -3px;
+  left: -14px;
+  width: 58px;
+  margin-left: 0;
+  rotate: -36deg;
+}
+
+:root[data-theme='casefile'] .pass-name {
+  margin-inline: auto;
+  font-size: 2.5rem;
+  rotate: 1deg;
+}
+
+:root[data-theme='casefile'] :is(.round-title, .verdict-title, .slide-title, .modal-title, .panel-title, .verdict-role, .stage-name, .mvp-name) {
+  font-weight: 400;
+}
+
+:root[data-theme='casefile'] .verdict-role {
+  font-size: 2.4rem;
+  font-style: normal;
+}
+
+:root[data-theme='casefile'] .screen-subtitle {
+  font-size: 0.95rem;
+}
+
+/* Pencilled notes in the margins. */
+:root[data-theme='casefile'] .hint-line {
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+:root[data-theme='casefile'] :is(.hero-tagline, .stage-text, .card-prompt-text, .verdict-lead, .verdict-sub, .verdict-note, .card-note, .empty-state) {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+:root[data-theme='casefile']
+  :is(.player-name, .group-name, .ledger-name, .standing-player, .tally-name, .word-tile-word, .seat, .standing-points, .standing-rank, .tally-count, .role-tile-count, .timer-text, .pass-label) {
+  font-weight: 400;
+}
+
+:root[data-theme='casefile'] :is(.seat, .standing-rank, .standing-points, .tally-count, .timer-text, .role-tag, .vote-mark, .group-count, .standing-gain) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ==========================================================================
+   Controls
+   ========================================================================== */
+
+:root[data-theme='casefile'] .button {
+  border-radius: 4px;
+  border: 1.5px solid rgba(239, 229, 207, 0.4);
+  background: rgba(239, 229, 207, 0.05);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+/* The main button is a manila folder tab. */
+:root[data-theme='casefile'] .button.primary {
+  border: none;
+  background: var(--manila-sheet);
+  box-shadow:
+    0 10px 22px -6px rgba(0, 0, 0, 0.65),
+    inset 0 -3px 0 rgba(110, 75, 30, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+:root[data-theme='casefile'] .button.primary::after {
+  display: none;
+}
+
+@media (hover: hover) {
+  :root[data-theme='casefile'] .button.primary:not(:disabled):hover {
+    box-shadow:
+      0 14px 28px -6px rgba(0, 0, 0, 0.7),
+      inset 0 -3px 0 rgba(110, 75, 30, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+}
+
+/* Danger is a big red rubber stamp. */
+:root[data-theme='casefile'] .button.danger {
+  border: 2.5px solid currentColor;
+  background: rgba(228, 106, 88, 0.1);
+  box-shadow:
+    inset 0 0 0 3px var(--bg),
+    inset 0 0 0 4.5px currentColor;
+  color: #f08c7c;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  -webkit-mask-image: var(--stamp-mask);
+  mask-image: var(--stamp-mask);
+  -webkit-mask-size: 180px;
+  mask-size: 180px;
+}
+
+:root[data-theme='casefile'] .button.ghost {
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+  text-decoration: underline dotted;
+  text-underline-offset: 6px;
+}
+
+:root[data-theme='casefile'] .button:active:not(:disabled) {
+  transform: scale(0.97) rotate(-0.5deg);
+}
+
+/* Small paper tags. */
+:root[data-theme='casefile'] :is(.top-button, .back-button) {
+  border: none;
+  border-radius: 3px;
+  background: var(--paper-sheet);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 6px 12px -3px rgba(0, 0, 0, 0.6);
+  color: var(--ink);
+}
+
+:root[data-theme='casefile'] .top-button {
+  rotate: -3deg;
+}
+
+:root[data-theme='casefile'] .top-button + .top-button {
+  rotate: 2.5deg;
+}
+
+:root[data-theme='casefile'] .back-button {
+  min-height: 34px;
+  margin-left: 2px;
+  padding: 0 12px 0 8px;
+  font-size: 0.68rem;
+  rotate: -1.5deg;
+}
+
+:root[data-theme='casefile'] .session-chip {
+  border: 1.5px dashed rgba(60, 45, 30, 0.45);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
+:root[data-theme='casefile'] .add-button {
+  border-radius: 4px;
+  background: var(--manila-sheet);
+  box-shadow: 0 6px 12px -3px rgba(0, 0, 0, 0.6);
+  color: var(--ink);
+}
+
+/* Fields are lines on a form. */
+:root[data-theme='casefile'] .text-input {
+  border: 1px solid rgba(60, 45, 30, 0.35);
+  border-radius: 3px;
+  background: #f7f2e4;
+  box-shadow: inset 0 1px 3px rgba(60, 45, 30, 0.15);
+  caret-color: #a8322a;
+  font-family: var(--sans);
+  font-size: 1.05rem;
+}
+
+:root[data-theme='casefile'] .text-input::placeholder {
+  color: rgba(60, 45, 30, 0.45);
+}
+
+:root[data-theme='casefile'] .text-input:focus {
+  border-color: #a8322a;
+  box-shadow: 0 0 0 3px rgba(168, 50, 42, 0.18);
+}
+
+:root[data-theme='casefile'] .segmented {
+  border-radius: 4px;
+  border-color: rgba(60, 45, 30, 0.35);
+  background: transparent;
+}
+
+:root[data-theme='casefile'] .segmented::before {
+  border-radius: 3px;
+  background: rgba(60, 45, 30, 0.1);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+:root[data-theme='casefile'] .segment {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+}
+
+:root[data-theme='casefile'] .segment.selected {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Ticked off like a checklist. */
+:root[data-theme='casefile'] .category-option {
+  border-radius: 3px;
+}
+
+:root[data-theme='casefile'] .category-option.selected {
+  border-color: rgba(168, 50, 42, 0.5);
+  background: rgba(168, 50, 42, 0.06);
+}
+
+:root[data-theme='casefile'] .category-check {
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+
+:root[data-theme='casefile'] .category-option.selected .category-check {
+  border-color: #a8322a;
+  background: #a8322a;
+  color: var(--paper);
+}
+
+:root[data-theme='casefile'] .mini-stepper {
+  border-radius: 3px;
+}
+
+:root[data-theme='casefile'] .player-row {
+  border-bottom: 1px dashed rgba(239, 229, 207, 0.16);
+}
+
+:root[data-theme='casefile'] .player-name {
+  font-family: var(--serif);
+}
+
+:root[data-theme='casefile'] .group-chip {
+  border: none;
+  border-radius: 3px;
+  background: var(--manila-sheet);
+  box-shadow: 0 4px 8px -2px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme='casefile'] .group-chip.seated {
+  box-shadow:
+    inset 0 0 0 2px #a8322a,
+    0 4px 8px -2px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme='casefile'] .strip-item.current {
+  border-bottom: 2px solid var(--stamp);
+}
+
+:root[data-theme='casefile'] .dot.active {
+  background: var(--stamp);
+}
+
+/* ==========================================================================
+   Paper
+   ========================================================================== */
+
+/* Panels and cards are index cards, taped or pinned up, each a little askew. */
+:root[data-theme='casefile'] :is(.panel, .stage, .mvp-card, .modal-card) {
+  border: none;
+  border-radius: 3px;
+  background: var(--index-card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--pinned);
+}
+
+:root[data-theme='casefile'] .panel:nth-of-type(odd) {
+  rotate: -0.4deg;
+}
+
+:root[data-theme='casefile'] .panel:nth-of-type(even) {
+  rotate: 0.45deg;
+}
+
+:root[data-theme='casefile'] :is(.toast, .notice, .tally-row) {
+  border: none;
+  border-radius: 2px;
+  background: var(--paper-sheet);
+  box-shadow: var(--pinned);
+}
+
+:root[data-theme='casefile'] .modal::backdrop {
+  background: rgba(12, 9, 6, 0.75);
+}
+
+:root[data-theme='casefile'] .stage.time-up {
+  box-shadow:
+    inset 0 0 0 2px rgba(168, 50, 42, 0.6),
+    var(--pinned);
+}
+
+:root[data-theme='casefile'] .notice.success {
+  color: var(--civilian);
+}
+
+:root[data-theme='casefile'] .notice.fail {
+  color: #a8322a;
+}
+
+:root[data-theme='casefile'] .tally-row.leader {
+  box-shadow:
+    inset 0 0 0 2px rgba(168, 50, 42, 0.6),
+    var(--pinned);
+}
+
+:root[data-theme='casefile'] .tally-row.tied {
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    var(--pinned);
+}
+
+:root[data-theme='casefile'] .tally-bar span {
+  background: var(--ink);
+}
+
+:root[data-theme='casefile'] .tally-row.leader .tally-bar span {
+  background: #a8322a;
+}
+
+/* Role cards in setup are little manila folders. */
+:root[data-theme='casefile'] .role-tile {
+  border: none;
+  border-radius: 3px;
+  background: var(--manila-sheet);
+  box-shadow: 0 3px 6px rgba(60, 45, 30, 0.3);
+}
+
+:root[data-theme='casefile'] .role-tile-label {
+  letter-spacing: 0.1em;
+}
+
+/* Evidence tags, with a string hole, for the two words. */
+:root[data-theme='casefile'] .word-tile {
+  border: none;
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at 16px 50%, var(--bg) 0 4px, rgba(60, 45, 30, 0.5) 4.5px 5.5px, transparent 6px),
+    var(--manila-sheet);
+  box-shadow: 0 10px 18px -6px rgba(0, 0, 0, 0.6);
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+
+:root[data-theme='casefile'] .word-tile.civilian {
+  rotate: -2deg;
+}
+
+:root[data-theme='casefile'] .word-tile.undercover {
+  rotate: 2deg;
+}
+
+:root[data-theme='casefile'] .vs {
+  font-family: var(--hand);
+  font-size: 1.4rem;
+  color: var(--stamp);
+}
+
+:root[data-theme='casefile'] .role-tag {
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
+:root[data-theme='casefile'] :is(.mvp-tag, .standing-gain) {
+  border-radius: 2px;
+  font-family: var(--sans);
+}
+
+:root[data-theme='casefile'] .mvp-tag {
+  background: #a8322a;
+  color: var(--paper);
+}
+
+:root[data-theme='casefile'] :is(.stage-icon, .empty-icon, .modal-icon, .slide-icon) {
+  border: 2px solid currentColor;
+  background: none;
+  box-shadow:
+    inset 0 0 0 4px transparent,
+    inset 0 0 0 5.5px currentColor;
+  color: var(--stamp);
+  -webkit-mask-image: var(--stamp-mask);
+  mask-image: var(--stamp-mask);
+  -webkit-mask-size: 180px;
+  mask-size: 180px;
+}
+
+:root[data-theme='casefile'] .slide-numeral {
+  font-style: normal;
+  color: var(--stamp);
+}
+
+:root[data-theme='casefile'] .timer-track {
+  stroke: rgba(60, 45, 30, 0.22);
+  stroke-dasharray: 2 4;
+}
+
+:root[data-theme='casefile'] :is(.timer-progress, .timer-progress.urgent) {
+  stroke: #a8322a;
+}
+
+:root[data-theme='casefile'] .timer-text.urgent {
+  color: #a8322a;
+}
+
+/* A softer veil under the buttons, so the board still shows through. */
+:root[data-theme='casefile'] .screen-footer {
+  background: linear-gradient(to bottom, transparent, rgba(24, 18, 13, 0.92) 34px, rgba(24, 18, 13, 0.97));
+}
+
+/* ==========================================================================
+   Players are photos
+   ========================================================================== */
+
+/* An instant photo against a police lineup's height lines, pinned up with a pin in the
+   player's colour. */
+:root[data-theme='casefile'] .monogram {
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 calc(25% - 1px), rgba(239, 229, 207, 0.14) calc(25% - 1px) 25%),
+    radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--ring) 22%, #3a332c), #1e1a16 75%);
+  box-shadow:
+    0 0 0 3px #f2eee4,
+    0 5px 0 3px #f2eee4,
+    0 9px 14px rgba(0, 0, 0, 0.5);
+  color: #efe5cf;
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+:root[data-theme='casefile'] .monogram::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75) 0 1px, transparent 2px),
+    var(--ring);
+  box-shadow: 1px 2px 2px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme='casefile'] .monogram.sm {
+  box-shadow:
+    0 0 0 2px #f2eee4,
+    0 3px 0 2px #f2eee4,
+    0 5px 8px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme='casefile'] .monogram.sm::after {
+  display: none;
+}
+
+:root[data-theme='casefile'] .monogram.xl {
+  box-shadow:
+    0 0 0 7px #f2eee4,
+    0 16px 0 7px #f2eee4,
+    0 24px 36px rgba(0, 0, 0, 0.6);
+  rotate: -2deg;
+}
+
+:root[data-theme='casefile'] .monogram.xl::after {
+  top: -14px;
+  width: 15px;
+  height: 15px;
+  margin-left: -7.5px;
+}
+
+:root[data-theme='casefile'] .halo::before {
+  display: none;
+}
+
+:root[data-theme='casefile'] .pass-label {
+  font-family: var(--sans);
+  font-style: normal;
+}
+
+/* The vote: suspects' photos pinned up in a row, a little askew, joined by red string
+   (PlayerLinks). The chosen one is circled in red marker and stamped. */
+:root[data-theme='casefile'] .vote-grid {
+  position: relative;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 14px;
+  padding: 8px 4px 22px;
+}
+
+:root[data-theme='casefile'] .vote-card {
+  position: relative;
+  z-index: 1;
+  gap: 6px;
+  padding: 7px 7px 8px;
+  border: none;
+  border-radius: 1px;
+  background: var(--paper-sheet);
+  box-shadow:
+    0 10px 18px -4px rgba(0, 0, 0, 0.6),
+    0 2px 3px rgba(0, 0, 0, 0.35);
+  rotate: -2.2deg;
+}
+
+:root[data-theme='casefile'] .vote-card:nth-of-type(3n + 2) {
+  top: 8px;
+  rotate: 1.8deg;
+}
+
+:root[data-theme='casefile'] .vote-card:nth-of-type(3n) {
+  top: -4px;
+  rotate: -0.8deg;
+}
+
+:root[data-theme='casefile'] .vote-card:nth-of-type(6n + 4) {
+  rotate: 2.4deg;
+}
+
+:root[data-theme='casefile'] .vote-card .monogram {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  box-shadow: none;
+  font-size: 2.3rem;
+}
+
+/* The pin goes through the photo's top edge. */
+:root[data-theme='casefile'] .vote-card .monogram::after {
+  top: -14px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+}
+
+:root[data-theme='casefile'] .vote-name {
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* "Selected" is stamped across the photo. */
+:root[data-theme='casefile'] .vote-mark {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  padding: 3px 7px 2px;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  background: rgba(242, 238, 228, 0.92);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  color: #b8322a;
+  font-family: var(--serif);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  translate: -50% 0;
+  rotate: -14deg;
+}
+
+:root[data-theme='casefile'] .vote-card:not(.selected, .tied) .vote-mark {
+  visibility: hidden;
+}
+
+:root[data-theme='casefile'] :is(.vote-card.selected, .vote-card.tied) .vote-mark {
+  animation: stamp-slam 0.35s ease-in both;
+}
+
+:root[data-theme='casefile'] .vote-card.tied .vote-mark {
+  color: var(--ink);
+}
+
+/* Circled in red marker. */
+:root[data-theme='casefile'] :is(.vote-card.selected, .vote-card.tied)::after {
+  content: '';
+  position: absolute;
+  inset: -9px -8px;
+  border: 2.5px solid rgba(200, 45, 35, 0.85);
+  border-radius: 52% 46% 50% 48% / 48% 54% 46% 52%;
+  rotate: 4deg;
+  pointer-events: none;
+  animation: circle-in 0.3s ease-out both;
+}
+
+:root[data-theme='casefile'] .vote-card.tied::after {
+  border-style: dashed;
+}
+
+@keyframes circle-in {
+  from {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+/* The red string between the pins: sagging a little, drawn pin to pin, tucked behind the
+   photos, brighter where it leads to the chosen suspect. */
+:root[data-theme='casefile'] .player-links.string {
+  filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, 0.5));
+}
+
+:root[data-theme='casefile'] .player-links.string path {
+  fill: none;
+  stroke: rgba(196, 56, 46, 0.75);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: draw-string 0.8s ease-out calc(0.4s + var(--n) * 80ms) backwards;
+  transition:
+    stroke 0.3s,
+    stroke-width 0.3s;
+}
+
+:root[data-theme='casefile'] .player-links.string path.lit {
+  stroke: #e0402f;
+  stroke-width: 2.4;
+}
+
+@keyframes draw-string {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ==========================================================================
+   Home: the case file itself
+   ========================================================================== */
+
+/* A manila folder, its tab labelled with the case number and a paperclip at the top. */
+:root[data-theme='casefile'] .hero {
+  position: relative;
+  margin: 34px 0 6px;
+  padding: 26px 16px 22px;
+  gap: 12px;
+  border-radius: 3px 8px 6px 6px;
+  background: var(--manila-sheet);
+  box-shadow:
+    0 24px 40px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(90, 60, 20, 0.25),
+    inset 0 -3px 0 rgba(120, 85, 35, 0.25);
+  rotate: -0.6deg;
+  animation: folder-in 0.8s var(--ease) backwards;
+}
+
+:root[data-theme='casefile'] .hero::before {
+  content: 'Case No. 0427';
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 46%;
+  height: 26px;
+  padding: 6px 14px 0;
+  background: linear-gradient(180deg, #ddc38c, #d7b97e);
+  clip-path: polygon(0 100%, 7% 0, 93% 0, 100% 100%);
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+:root[data-theme='casefile'] .hero::after {
+  content: '';
+  position: absolute;
+  top: -16px;
+  right: 30px;
+  width: 16px;
+  height: 46px;
+  background: var(--paperclip) center / contain no-repeat;
+  rotate: 8deg;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes folder-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotate(2deg);
+  }
+}
+
+/* The crest is a rubber stamp, slammed down on the file as it opens. */
+:root[data-theme='casefile'] .emblem {
+  --accent-1: var(--stamp);
+  --accent-2: var(--stamp);
+  --accent-3: var(--stamp);
+  filter: url(#stamp-ink);
+  rotate: -8deg;
+}
+
+:root[data-theme='casefile'] .emblem .art-hat > :is(ellipse, path:first-of-type) {
+  fill: transparent;
+}
+
+:root[data-theme='casefile'] .emblem .art-hat > :last-child {
+  display: none;
+}
+
+:root[data-theme='casefile'] .hero-emblem {
+  width: 122px;
+  margin-bottom: 0;
+  animation: stamp-slam 0.5s ease-in 0.5s backwards;
+}
+
+/* The title on a typed label, stuck on the front. */
+:root[data-theme='casefile'] .hero-title {
+  width: fit-content;
+  padding: 6px 18px 8px;
+  background: var(--paper-sheet);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  box-shadow: 0 3px 6px rgba(60, 45, 30, 0.3);
+  color: var(--ink);
+  font-size: 2.7rem;
+  font-weight: 400;
+  line-height: 1.1;
+  rotate: -1.5deg;
+}
+
+:root[data-theme='casefile'] .hero-tagline {
+  max-width: 290px;
+  color: var(--muted);
+}
+
+/* The three roles: suspects' photos clipped to the file, captioned by hand. */
+:root[data-theme='casefile'] .fan-card {
+  justify-content: flex-start;
+  gap: 32px;
+  padding-top: 34px;
+  border: none;
+  border-radius: 1px;
+  background:
+    linear-gradient(#2c2722, #2c2722) 6px 6px / calc(100% - 12px) 72% no-repeat,
+    var(--paper-sheet);
+  box-shadow: 0 10px 18px -4px rgba(0, 0, 0, 0.5);
+  font-family: var(--hand);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+:root[data-theme='casefile'] .fan-card .icon {
+  color: #efe5cf;
+}
+
+:root[data-theme='casefile'] .fan-card.civilian .icon {
+  color: #a9d1b0;
+}
+
+:root[data-theme='casefile'] .fan-card.undercover .icon {
+  color: #f08c7c;
+}
+
+:root[data-theme='casefile'] .meta {
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   The secret cards
+   ========================================================================== */
+
+/* The card back is a manila folder with the crest stamped on it. */
+:root[data-theme='casefile'] :is(.flip-face, .verdict-face) {
+  border-radius: 4px;
+}
+
+:root[data-theme='casefile'] :is(.flip-front, .verdict-front) {
+  border: none;
+  background:
+    linear-gradient(180deg, rgba(90, 60, 20, 0.12), transparent 14%),
+    var(--manila-sheet);
+  box-shadow:
+    inset 0 0 0 1px rgba(90, 60, 20, 0.25),
+    0 26px 50px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-theme='casefile'] :is(.flip-front, .verdict-front)::before {
+  display: none;
+}
+
+:root[data-theme='casefile'] .flip-front::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 34px;
+  width: 16px;
+  height: 46px;
+  background: var(--paperclip) center / contain no-repeat;
+  rotate: 6deg;
+}
+
+:root[data-theme='casefile'] .card-corner {
+  padding: 2px 6px;
+  border: 1px solid rgba(60, 45, 30, 0.35);
+  background: rgba(255, 255, 255, 0.35);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+:root[data-theme='casefile'] .card-emblem {
+  width: 140px;
+}
+
+/* The word is typed on a confidential report: two punch holes, a stamp in the corner. */
+:root[data-theme='casefile'] :is(.flip-back, .verdict-back) {
+  border: none;
+  background:
+    linear-gradient(transparent 0 58px, rgba(60, 45, 30, 0.22) 58px 59px, transparent 59px),
+    var(--paper-sheet);
+  box-shadow:
+    inset 0 0 0 1px rgba(60, 45, 30, 0.15),
+    0 26px 50px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-theme='casefile'] :is(.flip-back, .verdict-back)::before {
+  inset: auto;
+  top: 24%;
+  left: 11px;
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow:
+    inset 1px 1px 2px rgba(0, 0, 0, 0.6),
+    0 120px 0 var(--bg);
+}
+
+:root[data-theme='casefile'] .flip-back::after {
+  content: 'Confidential';
+  top: 20px;
+  right: 22px;
+  font-size: 0.85rem;
+  rotate: 6deg;
+}
+
+:root[data-theme='casefile'] .flip-back .eyebrow.dark {
+  color: var(--muted);
+}
+
+:root[data-theme='casefile'] .secret-word {
+  font-size: 3.1rem;
+  font-weight: 400;
+}
+
+:root[data-theme='casefile'] .secret-word.long {
+  font-size: 2.4rem;
+}
+
+:root[data-theme='casefile'] .secret-word.xlong {
+  font-size: 1.8rem;
+}
+
+/* Typed out, one key at a time (Letters). */
+:root[data-theme='casefile'] .letters-word > span {
+  animation: keystroke 0.06s steps(1, end) calc(0.32s + var(--i) * 75ms) backwards;
+}
+
+@keyframes keystroke {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The rule under the word is typed underscores. */
+:root[data-theme='casefile'] .card-rule {
+  width: 150px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 7px, transparent 7px 10px);
+  opacity: 0.45;
+}
+
+/* Mr. White's report: the word is redacted, and stamped NO WORD. */
+:root[data-theme='casefile'] .flip-back.mrwhite {
+  color: var(--ink);
+  border: none;
+}
+
+:root[data-theme='casefile'] .flip-back.mrwhite::after {
+  content: 'No word';
+}
+
+:root[data-theme='casefile'] .flip-back.mrwhite .card-rule {
+  width: 170px;
+  height: 20px;
+  background: var(--ink);
+  opacity: 0.92;
+  rotate: -1deg;
+}
+
+:root[data-theme='casefile'] .mrwhite-icon {
+  color: var(--ink);
+}
+
+:root[data-theme='casefile'] .question-mark {
+  font-size: 6rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* The verdict: a report on the eliminated player, stamped GUILTY or INNOCENT once it turns. */
+:root[data-theme='casefile'] .verdict-card.civilian .verdict-face {
+  --role: #3d6b4a;
+}
+
+:root[data-theme='casefile'] .verdict-card.undercover .verdict-face {
+  --role: #a8322a;
+}
+
+:root[data-theme='casefile'] .verdict-card.mrwhite .verdict-face {
+  --role: #241d15;
+}
+
+:root[data-theme='casefile'] .verdict-card.flipped .verdict-back::after {
+  content: 'Guilty';
+  bottom: 14px;
+  left: 11%;
+  font-size: 1.8rem;
+  rotate: -14deg;
+  animation: stamp-slam 0.45s ease-in 1s backwards;
+}
+
+:root[data-theme='casefile'] .verdict-card.flipped.civilian .verdict-back::after {
+  content: 'Innocent';
+  color: #2f6a45;
+  rotate: 10deg;
+}
+
+/* Results: the file is closed. */
+:root[data-theme='casefile'] .verdict-hero {
+  position: relative;
+}
+
+/* The stamp takes the crest's place at the top. */
+:root[data-theme='casefile'] .verdict-hero::after {
+  content: 'Case closed';
+  position: relative;
+  order: -1;
+  margin: 8px 0 14px;
+  font-size: 1.6rem;
+  rotate: -6deg;
+  animation: stamp-slam 0.45s ease-in 0.7s backwards;
+}
+
+:root[data-theme='casefile'] .verdict-emblem {
+  display: none;
+}
+
+/* No champagne on a case: the stamp is the celebration. */
+:root[data-theme='casefile'] .champagne {
+  display: none;
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+/* Forward: the next sheet is laid over the last, slid in from the right and settling a
+   little askew. Back: it's slid away again. */
+html[data-theme='casefile'][data-transition='forward']::view-transition-old(root) {
+  animation: sheet-under 0.4s ease-in both;
+}
+
+html[data-theme='casefile'][data-transition='forward']::view-transition-new(root) {
+  animation: sheet-on 0.55s var(--ease) 0.08s both;
+}
+
+html[data-theme='casefile'][data-transition='back']::view-transition-old(root) {
+  z-index: 1;
+  animation: sheet-off 0.45s ease-in both;
+}
+
+html[data-theme='casefile'][data-transition='back']::view-transition-new(root) {
+  animation: sheet-up 0.5s var(--ease) 0.1s both;
+}
+
+@keyframes sheet-on {
+  from {
+    opacity: 0;
+    transform: translateX(48px) rotate(2deg);
+  }
+}
+
+@keyframes sheet-under {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes sheet-off {
+  to {
+    opacity: 0;
+    transform: translateX(56px) rotate(2.5deg);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* Speakers are dealt like index cards (Sketch's toss). */
+html[data-theme='casefile'][data-transition='next']::view-transition-old(stage) {
+  animation: toss-left 0.4s ease-in both;
+}
+
+html[data-theme='casefile'][data-transition='next']::view-transition-new(stage) {
+  animation: toss-in-right 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+}
+
+html[data-theme='casefile'][data-transition='prev']::view-transition-old(stage) {
+  animation: toss-right 0.4s ease-in both;
+}
+
+html[data-theme='casefile'][data-transition='prev']::view-transition-new(stage) {
+  animation: toss-in-left 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+}
+
+/* Eliminations and the verdict: a flashbulb goes off, then the picture develops. */
+html[data-theme='casefile'][data-transition='reveal']::view-transition-old(root) {
+  animation: sheet-under 0.25s ease-in both;
+}
+
+html[data-theme='casefile'][data-transition='reveal']::view-transition-new(root) {
+  animation: flashbulb 1.1s ease-out 0.2s both;
+}
+
+@keyframes flashbulb {
+  0% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+    filter: brightness(2.2) saturate(0);
+  }
+  45% {
+    filter: brightness(1.1) saturate(0.4) sepia(0.4);
+  }
+}

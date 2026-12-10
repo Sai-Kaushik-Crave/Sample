@@ -1,0 +1,84 @@
+/* One composition per transition: keep buttons with their page and extract the
+   speaker stage only while advancing speakers. Backgrounds remain independent. */
+.back-button, .screen-footer .button.primary, .stage { view-transition-name: none; }
+html:is([data-transition='next'], [data-transition='prev']) .stage { view-transition-name: stage; }
+/* Speaker changes animate the stage alone, without an extra page crossfade. */
+html:is([data-transition='next'], [data-transition='prev'])::view-transition-old(root) { display: none; }
+html:is([data-transition='next'], [data-transition='prev'])::view-transition-new(root) { animation: none; }
+::view-transition { pointer-events: none; }
+
+/* Theme switching captures everything together, including the animated backdrop. */
+html[data-transition='theme'] * { view-transition-name: none !important; }
+html[data-transition='theme']::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-transition='theme']::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: theme-circle 650ms cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+@keyframes theme-circle {
+  from { clip-path: circle(0 at var(--reveal-x, 95%) var(--reveal-y, 30px)); }
+  to { clip-path: circle(var(--reveal-r, 150vmax) at var(--reveal-x, 95%) var(--reveal-y, 30px)); }
+}
+html[data-theme='sketch'][data-transition='theme']::view-transition-new(root) {
+  animation: theme-paper 600ms var(--ease) both;
+}
+@keyframes theme-paper {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+html[data-theme='casefile'][data-transition='theme']::view-transition-new(root) {
+  animation: theme-folder 600ms var(--ease) both;
+}
+@keyframes theme-folder { from { opacity: 0; transform: translateY(35px) scale(0.98) rotate(-1deg); } }
+html[data-theme='neon'][data-transition='theme']::view-transition-new(root) {
+  animation: neon-scan 650ms var(--ease) both;
+}
+@keyframes neon-scan { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* Classic keeps its soft cinematic slides and dimmed verdict. */
+html[data-theme='classic']:is([data-transition='forward'], [data-transition='back'])::view-transition-old(root),
+html[data-theme='classic']:is([data-transition='forward'], [data-transition='back'])::view-transition-new(root) {
+  animation-duration: 420ms;
+}
+/* Paper turns and file slides use the existing theme keyframes, without a
+   second mount animation. Evidence develops gently instead of flashing white. */
+html[data-theme='casefile'][data-transition='reveal']::view-transition-new(root) {
+  animation: evidence-develop 650ms ease-out 120ms both;
+}
+@keyframes evidence-develop {
+  from { opacity: 0; transform: scale(1.035) rotate(-1deg); filter: contrast(0.7) sepia(0.6); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+html:is([data-theme='sketch'], [data-theme='casefile'], [data-theme='neon'])[data-transition='reveal']::view-transition-new(backdrop) {
+  animation: none;
+}
+
+/* Neon navigation is quick and directional, with a soft focus change. */
+html[data-theme='neon'] { --neon-direction: 1; }
+html[data-theme='neon']:is([data-transition='back'], [data-transition='prev']) { --neon-direction: -1; }
+html[data-theme='neon']:is([data-transition='forward'], [data-transition='back'])::view-transition-old(root),
+html[data-theme='neon']:is([data-transition='next'], [data-transition='prev'])::view-transition-old(stage) {
+  animation: neon-out 220ms ease-in both;
+}
+html[data-theme='neon']:is([data-transition='forward'], [data-transition='back'])::view-transition-new(root),
+html[data-theme='neon']:is([data-transition='next'], [data-transition='prev'])::view-transition-new(stage) {
+  animation: neon-in 380ms var(--ease) 50ms both;
+}
+@keyframes neon-out { to { opacity: 0; transform: translateX(calc(-24px * var(--neon-direction))); filter: blur(3px); } }
+@keyframes neon-in { from { opacity: 0; transform: translateX(calc(30px * var(--neon-direction))); filter: blur(3px); } }
+html[data-theme='neon'][data-transition='reveal']::view-transition-old(root) { animation: vt-dim-out 220ms ease both; }
+html[data-theme='neon'][data-transition='reveal']::view-transition-new(root) { animation: neon-scan 550ms var(--ease) 120ms both; }
+
+/* Held secret cards respond promptly; verdict cards have a slower reveal. */
+:root[data-theme='classic'] .flip-inner { transition: transform 550ms var(--ease); }
+:root[data-theme='sketch'] .flip-inner { transition: transform 480ms cubic-bezier(0.3, 0.65, 0.25, 1); }
+:root[data-theme='casefile'] .flip-inner { transition: transform 520ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+:root[data-theme='neon'] .flip-inner { transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+:root[data-theme='neon'] .verdict-inner { transition-duration: 650ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .flip-inner, .verdict-inner { transition: none !important; }
+}

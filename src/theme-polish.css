@@ -1,0 +1,194 @@
+/* Shared composition; individual themes supply the materials and ink. */
+.hero-heading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+.home-screen .hero { gap: 24px; padding-block: 20px 10px; }
+.home-screen .hero-emblem { width: clamp(105px, 18vh, 145px); }
+.home-screen .hero-title { font-size: clamp(3.2rem, 11vw, 4.5rem); }
+.home-screen .hero-tagline { font-size: 1.2rem; }
+.home-screen .card-fan { width: 290px; max-width: 100%; height: 185px; margin: 4px 0 8px; }
+.home-screen .fan-card {
+  width: 112px;
+  height: 160px;
+  margin-left: -56px;
+  padding: 9px 9px 12px;
+  gap: 6px;
+  justify-content: flex-start;
+  overflow: visible;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.home-screen .fan-card.civilian { --x: -78px; --angle: -13deg; }
+.home-screen .fan-card.undercover { --x: 78px; --angle: 13deg; }
+.role-portrait {
+  width: 100%; height: auto; aspect-ratio: 1; flex-shrink: 0; display: block;
+  background-image: url('/art/role-portraits.png');
+  background-size: 300% 300%;
+  background-position: var(--portrait-x) var(--portrait-y);
+  background-repeat: no-repeat;
+}
+.portrait-field { fill: transparent; }
+.portrait-dark { fill: #171419; }
+.portrait-light { fill: #a98a56; }
+.portrait-mask { stroke: #f6e7c1; }
+
+:root[data-theme='sketch'] .role-portrait { filter: grayscale(1); }
+.home-screen .fan-card > span { position: relative; z-index: 1; white-space: nowrap; }
+.home-screen .meta { letter-spacing: 0.13em; }
+.home-screen .screen-footer { gap: 12px; }
+
+/* Classic: engraved borders, champagne foil and warm black velvet. */
+:root[data-theme='classic'] .home-screen .hero-heading::before,
+:root[data-theme='classic'] .home-screen .hero-heading::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  border-top: 1px solid var(--accent-2);
+  opacity: 0.55;
+}
+:root[data-theme='classic'] .home-screen .hero-heading::before { left: 8px; border-left: 1px solid var(--accent-2); }
+:root[data-theme='classic'] .home-screen .hero-heading::after { right: 8px; border-right: 1px solid var(--accent-2); }
+:root[data-theme='classic'] .home-screen .fan-card {
+  color: #dfc38b;
+  border-color: #b99b60;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 30% 0%, #30291e, #121013 75%);
+  box-shadow: inset 0 0 0 3px #171419, inset 0 0 0 4px #77613d, 0 16px 26px #0008;
+}
+:root[data-theme='classic'] .home-screen .fan-card.mrwhite { color: #f8e6bd; }
+:root[data-theme='classic'] .home-screen .button.primary {
+  border: 1px solid #ebd29b;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 3px #a8814655, inset 0 0 0 4px #f9e5b477, 0 8px 28px #0005;
+}
+:root[data-theme='classic'] .panel { background: linear-gradient(145deg, #ffffff06, #ffffff01); }
+
+/* Sketch: graphite only, with neutral paper and no yellow highlights. */
+:root[data-theme='sketch'] .home-screen .hero-heading { gap: 12px; }
+:root[data-theme='sketch'] .home-screen .hero-title { position: relative; padding-bottom: 8px; }
+:root[data-theme='sketch'] .home-screen .hero-title::after {
+  content: '';
+  position: absolute;
+  left: 6%; right: 6%; bottom: 0;
+  height: 5px;
+  border-bottom: 2px solid #484641;
+  border-top: 1px solid #77736a;
+  border-radius: 50%;
+  rotate: -2deg;
+}
+:root[data-theme='sketch'] .home-screen .fan-card {
+  --sketch-fill: #f7f5ee;
+  color: #292824;
+  border-radius: 3px 9px 4px 7px;
+  background: #f7f5ee;
+  box-shadow: 3px 4px 0 #302e2420, 6px 8px 0 #302e240c;
+  font-size: 1rem;
+}
+:root[data-theme='sketch'] .home-screen .fan-card.mrwhite { border: 1px solid #57534a; }
+:root[data-theme='sketch'] .role-portrait { color: #44413b; }
+:root[data-theme='sketch'] .portrait-dark { fill: #d0cdc5; }
+:root[data-theme='sketch'] .portrait-light { fill: #f7f5ee; }
+:root[data-theme='sketch'] .portrait-mask { stroke: #292824; }
+:root[data-theme='sketch'] .home-screen .hero-emblem .ring { opacity: 0.25; }
+:root[data-theme='sketch'] .home-screen .hero-tagline { color: #57544d; }
+:root[data-theme='sketch'] .home-screen .button.primary {
+  --sketch-fill: #292824;
+  background: #292824;
+  color: #f7f5ee;
+  border-radius: 6px 3px 9px 4px;
+}
+
+/* Case File: a pinned title sheet above the three evidence photographs. */
+:root[data-theme='casefile'] .home-screen .hero {
+  margin: 22px 0 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  rotate: none;
+  gap: 26px;
+}
+:root[data-theme='casefile'] .home-screen .hero::before,
+:root[data-theme='casefile'] .home-screen .hero::after { display: none; }
+:root[data-theme='casefile'] .home-screen .hero-heading {
+  padding: 21px 12px 23px;
+  background: var(--paper-sheet);
+  border-radius: 2px 6px 3px 5px;
+  box-shadow: 0 12px 20px #0006, inset 0 0 30px #a3783422;
+  rotate: -1deg;
+  gap: 9px;
+}
+:root[data-theme='casefile'] .home-screen .hero-heading::before,
+:root[data-theme='casefile'] .home-screen .fan-card::after {
+  content: '';
+  position: absolute;
+  top: -7px; left: calc(50% - 6px);
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ef8f75, #aa3228 60%, #5d1d18);
+  box-shadow: 2px 4px 3px #0008;
+  z-index: 3;
+}
+:root[data-theme='casefile'] .home-screen .hero-heading::after {
+  content: 'CLASSIFIED';
+  position: absolute;
+  top: 21px; right: 12px;
+  border: 2px solid #963f35;
+  padding: 4px 5px 2px;
+  color: #963f35;
+  font: 700 0.62rem var(--sans);
+  letter-spacing: 0.04em;
+  rotate: 11deg;
+  opacity: 0.8;
+}
+:root[data-theme='casefile'] .home-screen .hero-emblem { width: 94px; --stamp: #3d3931; }
+:root[data-theme='casefile'] .home-screen .hero-title {
+  padding: 0 0 8px;
+  font-size: clamp(2.4rem, 9vw, 3.3rem);
+  background: none;
+  box-shadow: none;
+  rotate: none;
+  border-bottom: 1px solid #241d1560;
+}
+:root[data-theme='casefile'] .home-screen .hero-tagline { color: #5c5141; font-size: 0.92rem; }
+:root[data-theme='casefile'] .home-screen .fan-card {
+  padding: 7px 7px 12px;
+  background: var(--paper-sheet);
+  color: #30291e;
+  border-radius: 1px;
+  box-shadow: 2px 8px 13px #0007;
+}
+:root[data-theme='casefile'] .role-portrait { color: #cbbf9f; background-color: #34312b; }
+:root[data-theme='casefile'] .portrait-light { fill: #a5987e; }
+:root[data-theme='casefile'] .portrait-dark { fill: #302d27; }
+:root[data-theme='casefile'] .portrait-mask { stroke: #d5c9ac; }
+:root[data-theme='casefile'] .home-screen .card-fan::before {
+  content: ''; position: absolute; inset: 20px -10px 40px;
+  border-top: 2px solid #9f3e33; border-bottom: 2px solid #9f3e33;
+  transform: rotate(-18deg); opacity: 0.8;
+}
+:root[data-theme='casefile'] .home-screen .meta { color: #eadfc6; }
+:root[data-theme='casefile'] .home-screen .button.primary { background: var(--index-card); color: #241d15; border-radius: 2px; box-shadow: var(--pinned); }
+
+/* Keep the composition usable on short phones, with scrolling when necessary. */
+@media (max-height: 740px) {
+  .home-screen .hero { gap: 16px; padding-top: 8px; }
+  .home-screen .hero-emblem { width: 96px; }
+  .home-screen .hero-heading { gap: 9px; }
+  .home-screen .card-fan { height: 174px; margin-block: 0; }
+  :root[data-theme='casefile'] .home-screen .hero-emblem { width: 72px; }
+  :root[data-theme='casefile'] .home-screen .hero-heading { padding-block: 16px; }
+}
+@media (max-width: 360px) {
+  .home-screen .fan-card.civilian { --x: -66px; }
+  .home-screen .fan-card.undercover { --x: 66px; }
+  .home-screen .hero-title { font-size: 3rem; }
+}
